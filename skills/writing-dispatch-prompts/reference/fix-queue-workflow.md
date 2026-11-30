@@ -93,7 +93,8 @@ that matches no admitted issue is logged as unused.
 gate's (issue #209). That issue's fixer is told the path, outside any data
 fence, and runs `compound-engineering:ce-work mode:return-to-caller '<path>'`
 on it instead of writing its own minimal plan; it returns blocked if the file
-is missing. The path is lead-authored, so it is not fenced as untrusted, but
+is missing. Only the first-round dispatch carries the plan; a rework round
+fixes its findings with its own fresh plan file. The path is lead-authored, so it is not fenced as untrusted, but
 it is validated: a malformed `plans` stops the workflow before an agent runs.
 It is malformed if it is not an object, if a key is not an issue number, if a
 key is outside `issues` when `issues` is given, or if a value is not an
@@ -556,6 +557,7 @@ Its scenarios:
 60. a valid `plans` entry reaching only its own fixer, outside any fence, as
     the `ce-work mode:return-to-caller` argument, and the admission prompt
     naming the plan to check with `test -f`
+60b. a rework round's fixer prompt not carrying the plan directive
 61. `mode: "reverify"` rejecting `plans`
 62. a blocked issue under `skipped` with `blockedBy` holding only positive
     integers and a reason naming them; the admission prompt's blocked-by
@@ -663,7 +665,8 @@ Each mutant below was checked to load and to fail on an assertion, not on a synt
 - for issue #209: the `plans` object, key, safe-path, `..`, under-scratch
   and bare-scratch checks each removed; the key-in-`issues` check removed;
   `plans` allowed in reverify mode; the plan line dropped from the fixer
-  dispatch, given to another issue's fixer, or put inside a data fence; the
+  dispatch, given to another issue's fixer, put inside a data fence, or
+  sent again in a rework round; the
   plan list dropped from the admission prompt; the blocked-by step dropped;
   `blockedBy` left unfiltered or dropped from the report. In
   `root-cause-gate`, `fixQueueArgs.plans` built from the fences instead of

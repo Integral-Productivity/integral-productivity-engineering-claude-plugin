@@ -744,6 +744,12 @@ test('60. a valid plans entry reaches only its own fixer, unfenced, as the ce-wo
   assert.ok(admit.includes(`#70: '${PLAN}'`), 'admission is told the plan to check');
   assert.match(admit, /test -f/);
 });
+test('60b. the plan directive is round 0 only: a rework round follows its own fresh-plan instruction', async () => {
+  const PLAN = '/scratch/root-cause-gate/class-c.md';
+  const { prompts } = await scenario('plans-rework', { admitted: [item(72, ['a'])], args: { issues: [72], plans: { 72: PLAN } }, fixer: (n, r) => SUB(n, `s${r}`), verifier: (n, r) => r === 0 ? { verdict: 'REWORK', sha: H('s0'), findings: [{ severity: 'BLOCKING', text: 'x' }], report_text: 'R0' } : { verdict: 'VERIFIED', sha: H('s1'), findings: [], report_text: 'ok' } });
+  assert.match(prompts.find((p) => p.label === 'fixer #72 r0').prompt, /mode:return-to-caller/);
+  assert.ok(!outsideFencesOf(prompts.find((p) => p.label === 'fixer #72 r1').prompt).includes('Plan (set by the lead'), 'rework is not told to implement the class plan again');
+});
 test('61. plans is an admission arg, so mode reverify rejects it', async () => {
   const noAgent = async () => assert.fail('no agent may run');
   await assert.rejects(() => run(noAgent, null, null, () => {}, () => {}, { repo: 'O/r', repoPath: '/repo', scratch: '/scratch', ...RV_ARGS(), plans: { 62: '/scratch/p.md' } }, { total: null }, null), /args.plans is for admission/);
