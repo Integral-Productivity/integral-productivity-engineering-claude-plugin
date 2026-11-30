@@ -49,7 +49,8 @@ Workflow({
     verification: "<the repo's verification commands>",
     trailers: "<commit trailers>",
     scratch: "<absolute scratch directory for plan files and the verifier>",
-    scopeFence: { "123": "<files the fixer may edit>" }
+    scopeFence: { "123": "<files the fixer may edit>" },
+    plans: { "123": "<scratch>/root-cause-gate/plan-<class>.md" }
   }
 })
 ```
@@ -88,10 +89,26 @@ guess. It is malformed if a key is not an issue number, if a value is not
 non-empty text, or if a key is outside `issues` when `issues` is given. A key
 that matches no admitted issue is logged as unused.
 
+`plans` maps an issue number to a plan file the lead wrote, usually the root-cause
+gate's (issue #209). That issue's fixer is told the path, outside any data
+fence, and runs `compound-engineering:ce-work mode:return-to-caller '<path>'`
+on it instead of writing its own minimal plan; it returns blocked if the file
+is missing. The path is lead-authored, so it is not fenced as untrusted, but
+it is validated: a malformed `plans` stops the workflow before an agent runs.
+It is malformed if it is not an object, if a key is not an issue number, if a
+key is outside `issues` when `issues` is given, or if a value is not an
+absolute path under `scratch` (`<scratch>/...`, the same safe characters as
+the other paths, no `..`). Keeping plans under `scratch` means a plan is a
+file the lead's session wrote, never one an issue body points at. The
+workflow cannot read files, so the admission agent runs `test -f` on each
+named plan before it claims the issue, and skips the issue with "lead plan
+file missing" when it is absent. `mode: "reverify"` rejects `plans`, like the
+other admission args.
+
 To get a scope fence from the defect class rather than writing one by hand,
 run the root-cause gate first (`integral-productivity-engineering:root-cause-gate`,
-ADR 0007). Its report's `fixQueueArgs` holds `repo`, `repoPath`, `issues` and
-`scopeFence` in the shape above; add `scratch` and any other args and pass
+ADR 0007). Its report's `fixQueueArgs` holds `repo`, `repoPath`, `issues`,
+`scopeFence` and `plans` in the shape above; add `scratch` and any other args and pass
 them here. When its `issues` is empty, nothing reproduced: do not run
 fix-queue. See [`root-cause-gate-guide`](../../root-cause-gate-guide/SKILL.md).
 
@@ -103,7 +120,15 @@ fix-queue. See [`root-cause-gate-guide`](../../root-cause-gate-guide/SKILL.md).
    added. No comments, other labels, pushes, pull requests or MCP tools. It
    skips a candidate unless it is open
    and labelled `ready-for-agent`. It also skips an already-claimed one
-   (`status:in-progress`, or an open PR referencing it). It claims the rest
+   (`status:in-progress`, or an open PR referencing it). It skips one that an
+   open issue blocks, before claiming it: blockers come from GitHub's issue
+   dependencies (`gh api repos/<repo>/issues/<n>/dependencies/blocked_by`)
+   and from body lines that say "blocked by #N" or "depends on #N", each
+   kept only while open. The skip is reported under `skipped` with
+   `blockedBy` (the open blocker numbers, positive integers only) and a
+   reason the workflow writes from them, so no agent prose names a blocker.
+   When `plans` names the issue, it also checks the plan file exists before
+   claiming. It claims the rest
    with the label, up to the cap, and records every skip with its reason. For
    each admitted issue it creates `<worktreeRoot>/fix-<n>` on a new branch
    `claude/fix-<n>-<slug>` from `origin/main`, and records the base SHA, the
@@ -525,6 +550,16 @@ Its scenarios:
     verifier prompts
 58. a verifier agent that throws in reverify mode: the item under `blocked`
     with the cleaned error, the workflow not rejected
+59. a malformed `plans` (not an object, a non-number key, an empty, relative,
+    unsafe, `..`, outside-scratch or bare-scratch path, a key outside
+    `issues`) throwing before any agent runs
+60. a valid `plans` entry reaching only its own fixer, outside any fence, as
+    the `ce-work mode:return-to-caller` argument, and the admission prompt
+    naming the plan to check with `test -f`
+61. `mode: "reverify"` rejecting `plans`
+62. a blocked issue under `skipped` with `blockedBy` holding only positive
+    integers and a reason naming them; the admission prompt's blocked-by
+    check (dependencies API and body convention) coming before the claim
 
 The stub `pipeline()` drops an item whose stage throws to `null`, as the
 runtime does.
@@ -624,5 +659,14 @@ Each mutant below was checked to load and to fail on an assertion, not on a synt
   `needsReverify`; `reverifiedFrom` dropped; the old remedy text. The
   non-object check is an equivalent mutant: an array's index keys fail the
   unknown-key check, and an empty one fails the issue check
+
+- for issue #209: the `plans` object, key, safe-path, `..`, under-scratch
+  and bare-scratch checks each removed; the key-in-`issues` check removed;
+  `plans` allowed in reverify mode; the plan line dropped from the fixer
+  dispatch, given to another issue's fixer, or put inside a data fence; the
+  plan list dropped from the admission prompt; the blocked-by step dropped;
+  `blockedBy` left unfiltered or dropped from the report. In
+  `root-cause-gate`, `fixQueueArgs.plans` built from the fences instead of
+  the plan files
 
 The first real run is the lead's one-issue acceptance run.

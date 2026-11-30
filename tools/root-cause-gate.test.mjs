@@ -285,3 +285,16 @@ test('Given the gate fixQueueArgs, then fix-queue accepts them: numeric keys wit
     assert.ok(typeof v === 'string' && v.trim().length > 0);
   }
 });
+
+test('Given two issues in one class, then fixQueueArgs.plans gives the class plan file to the issue fix-queue gets, and to no other', async () => {
+  const world = { reproduce: reproduces(), lens: lensNames(() => 'c'), inventory: oneClass([1, 2]), plan: planFor() };
+  const { report } = await gate(world, { issues: [1, 2] });
+  assert.deepEqual(report.fixQueueArgs.plans, { 1: report.planFiles['1'] });
+  assert.ok(report.fixQueueArgs.plans['1'].startsWith('/scratch/'), 'the plan is under scratch, as fix-queue requires');
+});
+
+test('Given nothing reproduces, then fixQueueArgs.plans is empty', async () => {
+  const world = { reproduce: () => ({ reproduces: false, evidence: 'gone', acceptance: 'none left', touches: NO_FLAGS }), lens: () => assert.fail('no lens'), inventory: () => assert.fail('no inventory'), plan: () => assert.fail('no plan') };
+  const { report } = await gate(world, { issues: [3] });
+  assert.deepEqual(report.fixQueueArgs.plans, {});
+});

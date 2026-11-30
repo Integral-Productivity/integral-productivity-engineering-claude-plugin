@@ -151,7 +151,8 @@ ISSUES.forEach((n, i) => {
   else notReproduced.push({ number: n, evidence: r.evidence, acceptance: r.acceptance })
 })
 
-const fixQueueArgs = (issues, scopeFence) => ({ repo: A.repo, repoPath: A.repoPath, issues, scopeFence })
+// plans hands fix-queue the class plan for each issue it fixes (its args.plans).
+const fixQueueArgs = (issues, scopeFence, plans = {}) => ({ repo: A.repo, repoPath: A.repoPath, issues, scopeFence, plans })
 const emptyReport = (extra = {}) => ({
   reproduced: [], notReproduced, unclassified: [], failed, scopeFence: {}, planFiles: {}, coveredBy: {},
   fixQueueArgs: fixQueueArgs([], {}), ...extra,
@@ -297,5 +298,5 @@ return {
   scopeFence,
   planFiles,
   coveredBy,
-  fixQueueArgs: fixQueueArgs(leaders, Object.fromEntries(leaders.map((n) => [n, scopeFence[n]]))),
+  fixQueueArgs: fixQueueArgs(leaders, Object.fromEntries(leaders.map((n) => [n, scopeFence[n]])), Object.fromEntries(leaders.map((n) => [n, planFiles[n]]))),
 }
