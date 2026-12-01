@@ -23,3 +23,98 @@ jobs:
       contents: read
       pull-requests: write
     uses: Integral-Productivity/reusable-workflows/.github/workflows/reusable-dependency-review.yml@v1
+
+  internal-refs:
+    # This plugin is public: fail on any tracked file that names a non-public org
+    # repo (#97). Reads tools/internal-refs.config.json; no network.
+    name: Internal repo references
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check for internal repo references
+        run: node tools/check-internal-refs.mjs
+
+  hook-tests:
+    # PostToolUse hook that tells an agent to babysit the PR it just opened
+    # (ADR-0004). node:test, no dependencies, no network.
+    name: Hook tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run hook tests
+        run: node --test hooks/babysit-pr.test.mjs
+
+  tool-tests:
+    # The tools/ suites: the fix-queue and root-cause-gate workflow scenarios
+    # (stub harness), the residual-rule checks and the repo checks (ADR-0007).
+    # node:test, no dependencies, no network. The glob form is required:
+    # `node --test tools/` does not discover these files.
+    name: Tool and workflow tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run tool and workflow tests
+        run: node --test tools/*.test.mjs
+
+  bash-hook-tests:
+    # The standing-lfg SessionStart hook, the skill-call log hook and the two
+    # compound-engineering artifact hooks (ADR-0006) are bash, run as
+    # `bash ...` from hooks.json. On a Mac that resolves to /bin/bash 3.2 unless Homebrew bash
+    # comes first on PATH, so each suite runs under both. A suite's first argument is the
+    # interpreter the hook runs under. No network beyond the Homebrew install.
+    name: Bash hook tests
+    runs-on: macos-15
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_INSTALL_CLEANUP: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # One retry: a transient Homebrew failure should not fail the job.
+      - name: Install bash 5
+        run: |
+          brew install bash || { sleep 15; brew install bash; }
+          echo "BASH5=$(brew --prefix)/bin/bash" >> "$GITHUB_ENV"
+
+      - name: Check the interpreters
+        run: |
+          /bin/bash -c 'echo "/bin/bash $BASH_VERSION"; [ "${BASH_VERSINFO[0]}" -eq 3 ]'
+          "$BASH5" -c 'echo "bash 5: $BASH_VERSION"; [ "${BASH_VERSINFO[0]}" -ge 5 ]'
+          command -v python3
+
+      - name: Run hook suites under /bin/bash (3.2)
+        run: |
+          /bin/bash hooks/standing-lfg.test.sh /bin/bash
+          /bin/bash hooks/skill-call-log.test.sh /bin/bash
+          /bin/bash hooks/stage-ce-artifact.test.sh /bin/bash
+          /bin/bash hooks/warn-untracked-ce-artifacts.test.sh /bin/bash
+
+      - name: Run hook suites under Homebrew bash 5
+        run: |
+          "$BASH5" hooks/standing-lfg.test.sh "$BASH5"
+          "$BASH5" hooks/skill-call-log.test.sh "$BASH5"
+          "$BASH5" hooks/stage-ce-artifact.test.sh "$BASH5"
+          "$BASH5" hooks/warn-untracked-ce-artifacts.test.sh "$BASH5"
