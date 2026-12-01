@@ -108,9 +108,9 @@ other admission args.
 
 To get a scope fence from the defect class rather than writing one by hand,
 run the root-cause gate first (`integral-productivity-engineering:root-cause-gate`,
-ADR 0007). Its report's `fixQueueArgs` holds `repo`, `repoPath`, `issues`,
-`scopeFence` and `plans` in the shape above; add `scratch` and any other args and pass
-them here. When its `issues` is empty, nothing reproduced: do not run
+ADR 0007). Its report's `fixQueueArgs` holds `repo`, `repoPath`, `scratch`, `issues`,
+`scopeFence` and `plans` in the shape above; add any other args and pass
+them here. Keep its `scratch`: fix-queue rejects a plan path outside `scratch`. When its `issues` is empty, nothing reproduced: do not run
 fix-queue. See [`root-cause-gate-guide`](../../root-cause-gate-guide/SKILL.md).
 
 ## What it does

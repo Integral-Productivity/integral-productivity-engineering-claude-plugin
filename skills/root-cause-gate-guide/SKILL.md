@@ -96,9 +96,10 @@ names the stage that failed for it: `reproduce`, `review`, `inventory` or
 
 ## Passing the result to fix-queue
 
-`fixQueueArgs` holds `repo`, `repoPath`, `issues`, `scopeFence` and `plans`
-(each issue fix-queue gets, mapped to its class's plan file). Add
-`scratch` and any other fix-queue args, and run fix-queue with them. Its
+`fixQueueArgs` holds `repo`, `repoPath`, `scratch`, `issues`, `scopeFence` and `plans`
+(each issue fix-queue gets, mapped to its class's plan file). Add any
+other fix-queue args and run fix-queue with them. Keep the gate's `scratch`:
+fix-queue rejects a plan path outside `scratch`. Its
 `scopeFence` wins over the admission agent's guess. When `fixQueueArgs.issues` is
 empty, no issue reproduced and was classified: do not run fix-queue, because
 it rejects an empty `issues` list. See

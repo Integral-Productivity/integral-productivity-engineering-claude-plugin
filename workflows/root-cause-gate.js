@@ -151,7 +151,7 @@ ISSUES.forEach((n, i) => {
   else notReproduced.push({ number: n, evidence: r.evidence, acceptance: r.acceptance })
 })
 
-const fixQueueArgs = (issues, scopeFence, plans = {}) => ({ repo: A.repo, repoPath: A.repoPath, issues, scopeFence, plans })
+const fixQueueArgs = (issues, scopeFence, plans = {}) => ({ repo: A.repo, repoPath: A.repoPath, scratch: A.scratch, issues, scopeFence, plans })
 const emptyReport = (extra = {}) => ({
   reproduced: [], notReproduced, unclassified: [], failed, scopeFence: {}, planFiles: {}, coveredBy: {},
   fixQueueArgs: fixQueueArgs([], {}), ...extra,
