@@ -1,7 +1,7 @@
 {
   "name": "integral-productivity-engineering",
-  "description": "Engineering practice for Integral Productivity: routes cold-start of new repos to the right work-type template + scaffolding skill, then verifies the new repo classifies under devops-excellence's tier/work-type model. Bundles the work-type scaffolding skills (bootstrap-mcp-server, bootstrap-private-sdk) so the router can delegate in-plugin. Companion to the `devops-excellence` repo's bootstrap CLI and `template-*` repos.",
-  "version": "0.2.0",
+  "description": "Engineering practice for Integral Productivity, covering the life of a repo and of a unit of work. Cold-start routes new repos to the right work-type template and scaffolding skill (bootstrap-mcp-server, bootstrap-private-sdk) and checks they classify under devops-excellence's tier/work-type model. Issue-triage assigns state, category and the accountable GlassFrog role (SAE-009); writing-dispatch-prompts defines the contract for handing work to another agent session.",
+  "version": "0.33.0",
   "author": {
     "name": "Integral Productivity",
     "email": "kraigparkinson@integralproductivity.com",

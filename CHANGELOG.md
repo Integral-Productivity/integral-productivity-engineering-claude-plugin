@@ -1,5 +1,309 @@
 # Changelog
 
+## [0.33.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.32.0...v0.33.0) (2026-11-23)
+
+
+### Features
+
+* add a root-cause gate before fix-queue and a shared residual rule ([#208](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/208)) ([#211](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/211)) ([4dd611e](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/4dd611e6c9c7f7fda850c2f93a4a97913869b96f))
+
+## [0.32.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.31.0...v0.32.0) (2026-11-09)
+
+
+### Features
+
+* **governance:** adopt devops-excellence standard ([#204](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/204)) ([acd2a91](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/acd2a9105f9123c5f9a386d2bfe1d11986110b4b))
+
+## [0.31.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.30.0...v0.31.0) (2026-11-06)
+
+
+### Features
+
+* **standing-lfg:** brainstorm before lfg plans ([#202](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/202)) ([f5f5b92](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/f5f5b92d4511dbe70a8d7d7caa953c5429dab1e6))
+
+## [0.30.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.29.0...v0.30.0) (2026-11-04)
+
+
+### Features
+
+* **bootstrap-private-sdk:** add the Dependabot registry-token gotcha ([#200](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/200)) ([72424a0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/72424a044ae0165600d3dc9b6e6cea07ba19f677))
+
+## [0.29.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.28.0...v0.29.0) (2026-11-02)
+
+
+### Features
+
+* **governance:** adopt devops-excellence standard ([#196](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/196)) ([1ee6155](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/1ee61553861e6278802ecaea4c75ba8c9883b56f))
+
+## [0.28.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.27.0...v0.28.0) (2026-10-29)
+
+
+### Features
+
+* **hooks:** stage compound-engineering artifacts at write time and warn at Stop ([#194](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/194)) ([02a4228](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/02a422896b6a629751912507708b13277876e3ed))
+
+## [0.27.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.26.0...v0.27.0) (2026-10-29)
+
+
+### Features
+
+* **bootstrap-shared-drive:** write AGENTS.md as the canonical drive context ([#185](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/185)) ([c0fb9d1](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/c0fb9d1a6a62ea31aca0b86ef96c44786c1f45ab))
+
+## [0.26.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.25.0...v0.26.0) (2026-10-29)
+
+
+### Features
+
+* **bootstrap-shared-drive:** find drive files through the Drive connector (SAE-019) ([#167](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/167)) ([4dc660f](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/4dc660f4bcbcf68eb473e82236dce8455652afd1))
+
+## [0.25.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.24.0...v0.25.0) (2026-10-26)
+
+
+### Features
+
+* **governance:** adopt devops-excellence standard ([#187](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/187)) ([6cf62cb](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/6cf62cb7f25ac970d1ade32ff29891130a7c39d8))
+
+## [0.24.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.23.0...v0.24.0) (2026-10-22)
+
+
+### Features
+
+* **governance:** adopt devops-excellence standard ([#183](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/183)) ([01439ba](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/01439baa79a99c06e64b7bcbbf1a965ada854d33))
+
+## [0.23.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.22.0...v0.23.0) (2026-10-22)
+
+
+### Features
+
+* **hooks:** state the standing lfg rule at session start and log skill calls ([#180](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/180)) ([352d5ee](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/352d5eef71e25767e83df51599118e1ea0ccac38))
+
+## [0.22.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.21.0...v0.22.0) (2026-10-22)
+
+
+### Features
+
+* **hooks:** babysit every agent-opened pull request ([#177](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/177)) ([aa8d67a](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/aa8d67adac98a6dbf6ed9211a2c1e1275fe4896b))
+
+## [0.21.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.20.0...v0.21.0) (2026-10-20)
+
+
+### Features
+
+* **skill:** add sweep-stale-preview-resources ([#174](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/174)) ([f839966](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/f839966c5ffb53fd80cc371c4aa8aa4c2c8d58c3))
+
+## [0.20.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.19.1...v0.20.0) (2026-10-19)
+
+
+### Features
+
+* **governance:** adopt devops-excellence standard ([#170](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/170)) ([1490bf3](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/1490bf386e4758f1960aaa9ac00f9a39940354af))
+
+## [0.19.1](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.19.0...v0.19.1) (2026-10-15)
+
+
+### Bug Fixes
+
+* keep plugin and skill descriptions inside Claude's upload limits ([#168](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/168)) ([16cc4fd](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/16cc4fd49bcf107881498dd58dc4222c436552ad))
+
+## [0.19.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.18.6...v0.19.0) (2026-10-10)
+
+
+### Features
+
+* **fix-queue:** add a reverify mode for needsReverify items ([#161](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/161)) ([5f1cbbc](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/5f1cbbc525369da2820fec75c72559e657c9caa5))
+
+## [0.18.6](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.18.5...v0.18.6) (2026-10-10)
+
+
+### Bug Fixes
+
+* **verifier:** match the cleanup guard and the exit-15 check against resolved paths ([#158](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/158)) ([f5f8674](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/f5f86749f467f1c5680ece3e1a7198aedd411602))
+
+## [0.18.5](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.18.4...v0.18.5) (2026-10-10)
+
+
+### Bug Fixes
+
+* **fix-queue:** run the adversarial lens in the workflow; a field-only REWORK doesn't use a round ([#152](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/152)) ([8635041](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/86350411c08a4f0a8f51ba4b2bf3a4430e383ba2))
+
+## [0.18.4](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.18.3...v0.18.4) (2026-10-10)
+
+
+### Bug Fixes
+
+* **verifier:** check config.local.yaml before turning off the cross-model pass, and read it back ([#150](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/150)) ([0410d70](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/0410d70097374f4aadd324829dd9fde3e3423ba4))
+
+## [0.18.3](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.18.2...v0.18.3) (2026-10-10)
+
+
+### Bug Fixes
+
+* **fixer:** pin ce-debug to mode:return-to-caller ([#144](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/144)) ([2e1687d](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/2e1687d28d6ee36ef333136fb77b80af19a090ed))
+
+## [0.18.2](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.18.1...v0.18.2) (2026-10-10)
+
+
+### Bug Fixes
+
+* **profiles:** require review depth in the verdict line and no hand edits before ce-work ([#140](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/140)) ([d23fcf2](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/d23fcf2eec591242f19c9de867a0e5bb5cfb7769))
+
+## [0.18.1](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.18.0...v0.18.1) (2026-10-10)
+
+
+### Bug Fixes
+
+* **fix-queue:** apply scopeFence before admission; trim every reported SHA ([#131](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/131)) ([e1983df](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/e1983df969192c11121244c5fc9586e338983974))
+
+## [0.18.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.17.1...v0.18.0) (2026-10-09)
+
+
+### Features
+
+* **writing-dispatch-prompts:** start chips in a Herdr pane, with the scoped MCP roster ([#125](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/125)) ([98bf0c4](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/98bf0c4add07db8789584b0201c8239d0b0872c8))
+
+## [0.17.1](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.17.0...v0.17.1) (2026-10-09)
+
+
+### Bug Fixes
+
+* cite internal repos generically and lint for them in this public plugin ([#121](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/121)) ([9020018](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/90200182706f1e7abe18b23e25a384255a4c3215))
+
+## [0.17.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.16.0...v0.17.0) (2026-10-09)
+
+
+### Features
+
+* **workflows:** fix-queue runs the lead/fixer/verifier pattern as fixed steps ([#117](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/117)) ([37063bd](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/37063bdae141e9903ab6c831a02405777c811edd))
+
+## [0.16.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.15.1...v0.16.0) (2026-10-09)
+
+
+### Features
+
+* **agents:** verifier evidence gate binds the commit to the tree ce-work verified ([#110](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/110)) ([e65bdab](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/e65bdab0010736d724d5ca2c64a047e9d2f13cdd))
+
+## [0.15.1](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.15.0...v0.15.1) (2026-10-09)
+
+
+### Bug Fixes
+
+* **agents:** harden fixer/verifier egress, cleanup, references and pre-egress scan ([#107](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/107)) ([5fee481](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/5fee4815c814f14df2118d3c4e0ff7e0637bbf1b))
+
+## [0.15.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.14.1...v0.15.0) (2026-10-09)
+
+
+### Features
+
+* **agents:** fixer and verifier profiles that require the ce-* toolchain per fix ([#94](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/94)) ([5220db7](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/5220db710c2a5d157700124bb1143adc4c43365a))
+
+## [0.14.1](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.14.0...v0.14.1) (2026-10-07)
+
+
+### Reverts
+
+* "feat(bootstrap-shared-drive): 👤 template looks up Client and role context live ([#82](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/82))" ([#84](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/84)) ([693befd](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/693befdb70a6c544f0ca7be0eaa2a9621d6f25bd))
+
+## [0.14.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.13.0...v0.14.0) (2026-10-07)
+
+
+### Features
+
+* **bootstrap-shared-drive:** 👤 template looks up Client and role context live ([#82](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/82)) ([f94bb7f](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/f94bb7f72a9bfd3b452f69c8140a43b7d7e3b0f2))
+
+## [0.13.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.12.0...v0.13.0) (2026-10-06)
+
+
+### Features
+
+* **bootstrap-live-artifact:** add the update-by-link rule and the error-source check ([#80](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/80)) ([0f154d1](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/0f154d12feedb434114d0d86540c8c7d4e83e45b))
+
+## [0.12.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.11.0...v0.12.0) (2026-10-06)
+
+
+### Features
+
+* **issue-triage:** read the repository purview table before matching ([#76](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/76)) ([84647b4](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/84647b48735f4f039dd5b3b5d14aa3db3c0dad86))
+
+## [0.11.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.10.0...v0.11.0) (2026-10-05)
+
+
+### Features
+
+* **skills:** add bootstrap-live-artifact ([#71](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/71)) ([6503dee](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/6503dee7a27e6aeba1b0caa2d74ac4a229c1b322))
+
+## [0.10.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.9.0...v0.10.0) (2026-10-05)
+
+
+### Features
+
+* **governance:** adopt devops-excellence standard ([#66](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/66)) ([d8c144a](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/d8c144a9e21a45ef686b24b8ae981b3a39a0640a))
+
+## [0.9.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.8.0...v0.9.0) (2026-10-01)
+
+
+### Features
+
+* **bootstrap-shared-drive:** ◉ template looks up role context live ([#62](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/62)) ([46b43e5](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/46b43e56a551de3638bf66eee83a1ed13ab866d8))
+
+## [0.8.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.7.0...v0.8.0) (2026-09-28)
+
+
+### Features
+
+* **governance:** adopt devops-excellence standard ([#58](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/58)) ([e708e13](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/e708e1398f74f6e5110e91f0a5bebd75ae5efc85))
+
+## [0.7.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.6.0...v0.7.0) (2026-09-21)
+
+
+### Features
+
+* **governance:** adopt devops-excellence standard ([#54](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/54)) ([41e4d78](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/41e4d7855e5fac24672bf20d4d4ae7c9e6a0f100))
+
+## [0.6.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.5.0...v0.6.0) (2026-09-18)
+
+
+### Features
+
+* **writing-dispatch-prompts:** scope a chip's MCP roster at launch ([#52](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/52)) ([af560d2](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/af560d23cbf1dc097a5b11811e319492c98023b7))
+
+## [0.5.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.4.0...v0.5.0) (2026-09-07)
+
+
+### Features
+
+* **governance:** adopt devops-excellence standard ([#42](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/42)) ([922ccc2](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/922ccc21de6968b0a88eb94ec35662b4f7e3848e))
+
+## [0.4.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.3.0...v0.4.0) (2026-09-04)
+
+
+### Features
+
+* **bootstrap-shared-drive:** add _Internal/ zone to 👤 client drives ([#37](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/37)) ([feb1aae](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/feb1aae1c93427ee82dbf330a429bd8354aca9ca))
+
+
+### Bug Fixes
+
+* **claude:** repoint software-architecture and lean-management to marketplace-labs ([#41](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/41)) ([3d5c80f](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/3d5c80f17ceff6aa025ec4218761ec5cba474200))
+
+## [0.3.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.2.0...v0.3.0) (2026-08-24)
+
+
+### Features
+
+* **governance:** adopt devops-excellence standard ([#18](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/18)) ([6016434](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/6016434b78c2a078d7e2fd8ade5f2f52cc758117))
+* **governance:** adopt devops-excellence standard ([#30](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/30)) ([dc2f588](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/dc2f588edbf8079c89f5480d8bb0f6b63f25876b))
+* **issue-triage:** read route evidence offline from role-context.json ([#27](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/27)) ([b9d4693](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/b9d4693d3b3cb86dafa3276e679cbda3aac9c402))
+* **skill:** bootstrap-shared-drive — CLAUDE.md generator for Shared Drives ([#36](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/36)) ([cde79e1](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/cde79e18bbeccf142d63f0b203153ff321bb0124))
+* **skills:** add bootstrap-sync-connector, cover undocumented APIs in private-sdk ([#29](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/29)) ([2872317](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/28723171187bc3642ea23a9af0b18f111a4075c8))
+* **skills:** add issue-triage ([#24](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/24)) ([9340f70](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/9340f70f1faafd5a625bea3e85a9dcbbe83760f1))
+* **skills:** add writing-dispatch-prompts ([#23](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/23)) ([4316c4e](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/4316c4ecea3bd23843c12368c3dbc80756098abb))
+
+
+### Bug Fixes
+
+* **ci:** correct tier3 auto-merge caller to public-host scoped token ([#14](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/14)) ([03914bd](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/03914bdf1a99f0c0935e8ea98785ef2373706bbd))
+* **ci:** restore permissions: contents: write on promote-stable caller ([#22](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/22)) ([cf8b15e](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/cf8b15e52868d07b3106f75b2b03a9b102e66c57)), closes [#21](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/21)
+
 ## [0.2.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.1.0...v0.2.0) (2026-07-21)
 
 
