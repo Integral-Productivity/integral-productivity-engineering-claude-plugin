@@ -96,15 +96,19 @@ names the stage that failed for it: `reproduce`, `review`, `inventory` or
 
 ## Passing the result to fix-queue
 
-`fixQueueArgs` holds `repo`, `repoPath`, `issues` and `scopeFence`. Add
-`scratch` and any other fix-queue args, and run fix-queue with them. Its
+`fixQueueArgs` holds `repo`, `repoPath`, `scratch`, `issues`, `scopeFence` and `plans`
+(each issue fix-queue gets, mapped to its class's plan file). Add any
+other fix-queue args and run fix-queue with them. Keep the gate's `scratch`:
+fix-queue rejects a plan path outside `scratch`. Its
 `scopeFence` wins over the admission agent's guess. When `fixQueueArgs.issues` is
 empty, no issue reproduced and was classified: do not run fix-queue, because
 it rejects an empty `issues` list. See
 [`fix-queue-workflow.md`](../writing-dispatch-prompts/reference/fix-queue-workflow.md).
 
-fix-queue does not read plan files yet. Until it does, quote each issue's plan
-file path from `planFiles` to the lead, who can pass it to the fixer.
+fix-queue passes each `plans` entry to that issue's fixer, which runs ce-work
+on it instead of writing its own plan. Keep `scratch` the same in both runs:
+fix-queue accepts only plan files under its `scratch`, and the gate writes
+them under `<scratch>/root-cause-gate/`.
 
 Before running fix-queue, act on the rest of the report:
 

@@ -721,3 +721,48 @@ test('58. reverify: a verifier agent that throws reports the item as blocked, ne
   assert.equal(report.blocked[0].sha, H('rebased'));
   assert.equal(report.readyToOpen.length + report.escalated.length, 0);
 });
+test('59. a malformed args.plans throws before any agent runs', async () => {
+  const base = { repo: 'O/r', repoPath: '/repo', scratch: '/scratch' };
+  const noAgent = async () => assert.fail('no agent may run');
+  for (const plans of [['/scratch/p.md'], 'x', null, { '#7': '/scratch/p.md' }, { abc: '/scratch/p.md' }, { 0: '/scratch/p.md' }, { 7: '' }, { 7: 5 }, { 7: 'relative.md' }, { 7: '/scratch/a b.md' }, { 7: "/scratch/p'x.md" }, { 7: '/scratch/../etc/p.md' }, { 7: '/elsewhere/p.md' }, { 7: '/scratchy/p.md' }, { 7: '/scratch' }, { 7: '/scratch/' }]) {
+    await assert.rejects(() => run(noAgent, null, null, () => {}, () => {}, { ...base, plans }, { total: null }, null), /plans/, JSON.stringify(plans));
+  }
+  await assert.rejects(() => run(noAgent, null, null, () => {}, () => {}, { ...base, issues: [1], plans: { 2: '/scratch/p.md' } }, { total: null }, null), /plans names #2, which is not in args.issues/);
+});
+test('60. a valid plans entry reaches only its own fixer, unfenced, as the ce-work return-to-caller plan', async () => {
+  const PLAN = '/scratch/root-cause-gate/class-c.md';
+  const { report, prompts } = await scenario('plans', { admitted: [item(70, ['a']), item(71, ['b'])], args: { issues: [70, 71], plans: { 70: PLAN } }, fixer: (n) => SUB(n, `s${n}`), verifier: (n) => ({ verdict: 'VERIFIED', sha: H(`s${n}`), findings: [], report_text: 'ok' }) });
+  assert.equal(report.readyToOpen.length, 2);
+  const f70 = prompts.find((p) => p.label === 'fixer #70 r0').prompt;
+  const f71 = prompts.find((p) => p.label === 'fixer #71 r0').prompt;
+  assert.ok(outsideFencesOf(f70).includes(`compound-engineering:ce-work mode:return-to-caller '${PLAN}'`), 'the plan path is the ce-work argument, outside any fence');
+  assert.match(f70, /do not write your own minimal plan/);
+  assert.match(f70, /If it does not exist, return status "blocked"/);
+  assert.ok(!f71.includes(PLAN), 'another fixer never sees the plan');
+  assert.ok(!f71.includes('Plan (set by the lead'), 'no plan line without a plan');
+  const admit = prompts.find((p) => p.label === 'admit').prompt;
+  assert.ok(admit.includes(`#70: '${PLAN}'`), 'admission is told the plan to check');
+  assert.match(admit, /test -f/);
+});
+test('60b. the plan directive is round 0 only: a rework round follows its own fresh-plan instruction', async () => {
+  const PLAN = '/scratch/root-cause-gate/class-c.md';
+  const { prompts } = await scenario('plans-rework', { admitted: [item(72, ['a'])], args: { issues: [72], plans: { 72: PLAN } }, fixer: (n, r) => SUB(n, `s${r}`), verifier: (n, r) => r === 0 ? { verdict: 'REWORK', sha: H('s0'), findings: [{ severity: 'BLOCKING', text: 'x' }], report_text: 'R0' } : { verdict: 'VERIFIED', sha: H('s1'), findings: [], report_text: 'ok' } });
+  assert.match(prompts.find((p) => p.label === 'fixer #72 r0').prompt, /mode:return-to-caller/);
+  assert.ok(!outsideFencesOf(prompts.find((p) => p.label === 'fixer #72 r1').prompt).includes('Plan (set by the lead'), 'rework is not told to implement the class plan again');
+});
+test('61. plans is an admission arg, so mode reverify rejects it', async () => {
+  const noAgent = async () => assert.fail('no agent may run');
+  await assert.rejects(() => run(noAgent, null, null, () => {}, () => {}, { repo: 'O/r', repoPath: '/repo', scratch: '/scratch', ...RV_ARGS(), plans: { 62: '/scratch/p.md' } }, { total: null }, null), /args.plans is for admission/);
+});
+test('62. admission skips an issue blocked by an open issue, before claiming it, and the report carries the blocker numbers', async () => {
+  const { report, prompts } = await scenario('blocked-by', { admitted: [], skipped: [{ number: 80, reason: 'blocked by open issue', blocked_by: [5, 'x', -1, 6.5, 9] }, { number: 81, reason: 'not ready-for-agent', blocked_by: [] }], args: { issues: [80, 81] }, fixer: () => assert.fail(), verifier: () => assert.fail() });
+  const s80 = report.skipped.find((s) => s.number === 80);
+  assert.deepEqual(s80.blockedBy, [5, 9], 'only positive integers are kept');
+  assert.match(s80.reason, /blocked by open #5, #9/);
+  const s81 = report.skipped.find((s) => s.number === 81);
+  assert.equal(s81.blockedBy, undefined, 'an empty list adds nothing');
+  const admit = prompts[0].prompt;
+  assert.match(admit, /dependencies\/blocked_by/);
+  assert.match(admit, /"blocked by #N" or "depends on #N"/);
+  assert.ok(admit.indexOf('dependencies/blocked_by') < admit.indexOf('Claim it:'), 'the blocked-by check comes before the claim');
+});

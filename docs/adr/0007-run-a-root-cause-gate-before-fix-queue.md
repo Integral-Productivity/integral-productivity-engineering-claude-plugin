@@ -71,7 +71,9 @@ rule for leftover gaps lives, and how the gate relates to issue #134
 - An issue that no longer reproduces is reported with re-baselined acceptance
   criteria and is not fixed.
 - fix-queue does not yet read the plan files; a `plans` argument is a separate
-  issue. Until then the lead passes the plan path to the fixer.
+  issue. Until then the lead passes the plan path to the fixer. (Update,
+  2026-11-30: fix-queue now takes them as its `plans` argument, and the
+  gate's `fixQueueArgs` carries `plans` and the gate's `scratch`; issue #209.)
 - CI gains a job that runs every `tools/*.test.mjs` suite, so the gate's
   scenarios, the residual-rule checks and the existing tool suites all gate
   merges.

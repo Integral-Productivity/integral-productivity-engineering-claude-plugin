@@ -151,7 +151,7 @@ ISSUES.forEach((n, i) => {
   else notReproduced.push({ number: n, evidence: r.evidence, acceptance: r.acceptance })
 })
 
-const fixQueueArgs = (issues, scopeFence) => ({ repo: A.repo, repoPath: A.repoPath, issues, scopeFence })
+const fixQueueArgs = (issues, scopeFence, plans = {}) => ({ repo: A.repo, repoPath: A.repoPath, scratch: A.scratch, issues, scopeFence, plans })
 const emptyReport = (extra = {}) => ({
   reproduced: [], notReproduced, unclassified: [], failed, scopeFence: {}, planFiles: {}, coveredBy: {},
   fixQueueArgs: fixQueueArgs([], {}), ...extra,
@@ -287,6 +287,7 @@ for (const item of reviewed) {
   reproducedOut.push({ number: item.number, defectClass: c.slug, lenses: item.lenses, testTier: p.testTier, testFile: p.testFile, failingTest: p.failingTest, planFile: c.planFile })
 }
 const leaders = reproducedOut.map((r) => r.number).filter((n) => !(n in coveredBy))
+const pickLeaders = (byIssue) => Object.fromEntries(leaders.map((n) => [n, byIssue[n]]))
 
 log(`root-cause-gate: ${reproducedOut.length} fenced, ${notReproduced.length} not reproduced, ${unclassified.length} unclassified, ${failed.length} failed`)
 return {
@@ -297,5 +298,5 @@ return {
   scopeFence,
   planFiles,
   coveredBy,
-  fixQueueArgs: fixQueueArgs(leaders, Object.fromEntries(leaders.map((n) => [n, scopeFence[n]]))),
+  fixQueueArgs: fixQueueArgs(leaders, pickLeaders(scopeFence), pickLeaders(planFiles)),
 }
