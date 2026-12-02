@@ -219,6 +219,12 @@ test('rule local-path: a public clone name before a nested GitHub/ does not hide
   assert.deepEqual(rules(`~/${GH}/open-thing/${GH}/secret-sauce`), ['local-path:secret-sauce']);
 });
 
+test('rule local-path: a clone named GitHub does not hide the name after it', () => {
+  assert.deepEqual(rules(`~/${GH}/${GH.toLowerCase()}/secret-sauce`), ['local-path:github', 'local-path:secret-sauce']);
+  assert.deepEqual(rules(`/home/me/Documents/${GH}/${GH}/${FAKE}`), [`local-path:${GH}`, `local-path:${FAKE}`]);
+  assert.ok(rules(`~/${GH}/${GH}/x,~/${GH}/open-thing`).includes('local-path:x'));
+});
+
 test('one reference that several rules see is reported once per rule, not per match', () => {
   const found = rules(`${FAKE_PLUGIN}${HASH}90001 and ${FAKE_PLUGIN}${HASH}90002 on one line`);
   assert.deepEqual(found.sort(), [
