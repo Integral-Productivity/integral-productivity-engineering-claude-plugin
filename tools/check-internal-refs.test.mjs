@@ -156,6 +156,36 @@ test('rule local-path: only a trailing .git is trimmed, not one inside the name'
   assert.deepEqual(rules(`~/${GH}/x.github.io`), ['local-path:x.github.io']);
 });
 
+test('rule local-path: up to two directories between the home anchor and GitHub/ are a finding', () => {
+  assert.deepEqual(rules(`~/Documents/${GH}/${FAKE}`), [`local-path:${FAKE}`]);
+  assert.deepEqual(rules(`/Users/me/Documents/${GH}/${FAKE}`), [`local-path:${FAKE}`]);
+  assert.deepEqual(rules(`C:/Users/me/Documents/${GH}/${FAKE}`), [`local-path:${FAKE}`]);
+  assert.deepEqual(rules(`/Users/me/src/${GH}/${FAKE}`), [`local-path:${FAKE}`]);
+  assert.deepEqual(rules(`~/code/work/${GH}/${FAKE}`), [`local-path:${FAKE}`]);
+});
+
+test('rule local-path: a clone three directories below the home anchor is a documented limit', () => {
+  assert.deepEqual(rules(`~/a/b/c/${GH}/${FAKE}`), []);
+});
+
+test('rule local-path: the GitHub and Users segments match in any case', () => {
+  assert.deepEqual(rules(`~/${GH.toLowerCase()}/${FAKE}`), [`local-path:${FAKE}`]);
+  assert.deepEqual(rules(`c:/users/me/${GH}/${FAKE}`), [`local-path:${FAKE}`]);
+});
+
+test('rule local-path: a relative path through a home directory is a finding', () => {
+  assert.deepEqual(rules(`../Users/me/${GH}/${FAKE}`), [`local-path:${FAKE}`]);
+});
+
+test('rule local-path: a repo name with an underscore or a digit is read in full', () => {
+  assert.deepEqual(rules(`~/${GH}/repo_2`), ['local-path:repo_2']);
+});
+
+test('rule local-path: a user or directory segment never spans a space', () => {
+  assert.deepEqual(rules(`homes live under /Users/ or the shared/${GH}/setup page`), []);
+  assert.deepEqual(rules(`see /home/me/notes and the docs/${GH}/setup page`), []);
+});
+
 test('one reference that several rules see is reported once per rule, not per match', () => {
   const found = rules(`${FAKE_PLUGIN}${HASH}90001 and ${FAKE_PLUGIN}${HASH}90002 on one line`);
   assert.deepEqual(found.sort(), [

@@ -26,8 +26,11 @@
 //   cross-repo-issue  <hyphenated-name>#<digits> where the name is not in publicRepos
 //   local-path        a local clone path GitHub/<name> that starts at a home
 //                     directory: ~/, $HOME/, ${HOME}/, /Users/<you>/ or
-//                     /home/<you>/ (C:/Users/<you>/ too), with an optional .git,
-//                     where <name> is not in publicRepos. A GitHub segment with
+//                     /home/<you>/ (C:/Users/<you>/ too), with up to two
+//                     directories between that start and GitHub/
+//                     (~/Documents/GitHub/<name>), in any case (~/github/<name>,
+//                     c:/users/<you>/), with an optional .git, where <name> is
+//                     not in publicRepos. A GitHub segment with
 //                     no such anchor is not a clone path. A
 //                     ~/GitHub/<org>/<repo> layout is left to org-repo. It fails
 //                     closed, so a clone of a third-party repo is a finding too.
@@ -49,7 +52,10 @@
 //   - spelling variants of the org name itself
 // Also not caught: accidental shapes with no rule yet (a rule would need no names):
 //   - GitHub Pages URLs, <org>.github.io/<name>
-//   - a clone path whose directory is not spelled GitHub (~/github/<name>, ~/src/<name>)
+//   - a clone path whose directory is not named GitHub (~/src/<name>)
+//   - a clone more than two directories below the home directory (~/a/b/c/GitHub/<name>)
+//   - a user name that contains a space (C:/Users/John Smith/GitHub/<name>)
+//   - a quoted "$HOME"/GitHub/<name>
 //   - a backslash clone path, C:\Users\<you>\GitHub\<name>
 //   - a relative GitHub/<name> with no home-directory anchor
 //   - a GitHub/<name> clone under any other root (/root/, /opt/, %USERPROFILE%,
@@ -88,12 +94,14 @@ export function scanText(text, config) {
   // Not followed by another name character: ADR-030-claude-plugin-repo-naming is a file name.
   const plugin = /[A-Za-z0-9][A-Za-z0-9._-]*-claude-plugin(?![A-Za-z0-9_-])/gi;
   const crossRepo = /([A-Za-z][A-Za-z0-9._]*(?:-[A-Za-z0-9._]+)+)#\d+/g;
-  // Case-sensitive on purpose: the clone-directory convention is "GitHub", and
-  // a lowercase match would read github.com/github/<repo> URLs as clone paths.
   // Anchored to the start of a home directory, so a GitHub segment elsewhere in
-  // a URL or path (Git/GitHub/GitLab, C:/Program Files/GitHub/Desktop) is not a
-  // clone path. The lookbehind keeps example.com/home/<x>/... and foo~/... out.
-  const localPath = /(?<![\w.~$-])(?:~|\$HOME|\$\{HOME\}|\/(?:Users|home)\/[^/\s]+)\/GitHub\/([A-Za-z0-9._-]+)/g;
+  // a URL or path (Git/GitHub/GitLab, github.com/github/<repo>, C:/Program
+  // Files/GitHub/Desktop) is not a clone path. Up to two directories may sit
+  // between the anchor and GitHub/ (~/Documents/GitHub/ is GitHub Desktop's
+  // default). The anchor makes case-insensitive matching safe, so ~/github/ and
+  // c:/users/ count. The lookbehind keeps example.com/home/<x>/... and foo~/...
+  // out; no segment spans a space, so prose around a bare /Users/ is not a path.
+  const localPath = /(?<!\w)(?:~|\$HOME|\$\{HOME\}|\/(?:Users|home)\/[^/\s]+)(?:\/[^/\s]+){0,2}\/GitHub\/([\w.-]+)/gi;
   const org = config.org.toLowerCase();
 
   const findings = [];
