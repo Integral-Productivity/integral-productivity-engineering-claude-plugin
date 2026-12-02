@@ -203,6 +203,22 @@ test('rule local-path: a user or directory segment never spans a space', () => {
   assert.deepEqual(rules(`see /home/me/notes and the docs/${GH}/setup page`), []);
 });
 
+test('rule local-path: a later clone path on the same line does not hide an earlier one', () => {
+  assert.deepEqual(rules(`~/${GH}/secret-sauce,~/${GH}/open-thing`), ['local-path:secret-sauce']);
+  assert.deepEqual(rules(`~/${GH}/secret-sauce,~/${GH}/${FAKE}`), [
+    'local-path:secret-sauce',
+    `local-path:${FAKE}`,
+  ]);
+});
+
+test('rule local-path: a nested github/ folder inside a clone does not hide the clone name', () => {
+  assert.deepEqual(rules(`~/${GH}/secretx/github/.github/x`), ['local-path:secretx', 'local-path:.github']);
+});
+
+test('rule local-path: a public clone name before a nested GitHub/ does not hide the later name', () => {
+  assert.deepEqual(rules(`~/${GH}/open-thing/${GH}/secret-sauce`), ['local-path:secret-sauce']);
+});
+
 test('one reference that several rules see is reported once per rule, not per match', () => {
   const found = rules(`${FAKE_PLUGIN}${HASH}90001 and ${FAKE_PLUGIN}${HASH}90002 on one line`);
   assert.deepEqual(found.sort(), [

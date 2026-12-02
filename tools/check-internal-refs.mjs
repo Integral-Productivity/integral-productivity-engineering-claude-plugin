@@ -101,7 +101,11 @@ export function scanText(text, config) {
   // default). The anchor makes case-insensitive matching safe, so ~/github/ and
   // c:/users/ count. The lookbehind keeps example.com/home/<x>/... and foo~/...
   // out; no segment spans a space, so prose around a bare /Users/ is not a path.
-  const localPath = /(?<!\w)(?:~|\$HOME|\$\{HOME\}|\/(?:Users|home)\/[^/\s]+)(?:\/[^/\s]+){0,2}\/GitHub\/([\w.-]+)/gi;
+  // The anchor and directories sit in a lookbehind, so each GitHub/<name> with a
+  // home anchor at most two directories before it is checked on its own: a later
+  // clone path or a nested github/ folder on the line cannot hide an earlier name,
+  // and a public or org name first cannot hide a later one.
+  const localPath = /(?<=(?<!\w)(?:~|\$HOME|\$\{HOME\}|\/(?:Users|home)\/[^/\s]+)(?:\/[^/\s]+){0,2})\/GitHub\/([\w.-]+)/gi;
   const org = config.org.toLowerCase();
 
   const findings = [];
