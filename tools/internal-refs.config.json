@@ -1,5 +1,5 @@
 {
-  "$comment": "Read by tools/check-internal-refs.mjs (issue #97). publicRepos: the org repos whose visibility is PUBLIC, so naming them is fine; any repo not listed here is treated as internal, so a new public repo is added here before it is cited. No internal repo name appears in this file in any form. exclude: files with existing mentions that #97 left out of scope, each with the reason. #119 tracks genericising the excluded files; remove an entry once its file is genericised; a new file is checked by default.",
+  "$comment": "Read by tools/check-internal-refs.mjs (issue #97). publicRepos: the org repos whose visibility is PUBLIC, so naming them is fine; any repo not listed here is treated as internal, so a new public repo is added here before it is cited. No internal repo name is stored in this file as data: publicRepos lists only public repos, and there is no denylist, plain or hashed. An exclude path is a file path, and a directory in one may share its name with a repo. exclude: files with existing mentions that #97 left out of scope, each with the reason. #119 tracks genericising the excluded files; remove an entry once its file is genericised; a new file is checked by default.",
   "org": "Integral-Productivity",
   "publicRepos": [
     ".github",

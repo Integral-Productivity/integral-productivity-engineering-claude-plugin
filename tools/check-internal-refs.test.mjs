@@ -99,6 +99,132 @@ test('rule cross-repo-issue: name#N shorthand for a non-public repo is a finding
   assert.deepEqual(rules(`fixed in open-thing${HASH}90004 and in #90004 and issue #90004`), []);
 });
 
+// Assembled at runtime so this file's own fixtures are not local-path findings.
+const GH = ['Git', 'Hub'].join('');
+
+test('rule local-path: a ~/GitHub/<name> clone path to a non-public repo is a finding', () => {
+  assert.deepEqual(rules(`cd ~/${GH}/secret-sauce && npm test`), ['local-path:secret-sauce']);
+  assert.deepEqual(rules(`/Users/me/${GH}/${FAKE}/README.md`), [`local-path:${FAKE}`]);
+  assert.deepEqual(rules(`$HOME/${GH}/${FAKE}`), [`local-path:${FAKE}`]);
+});
+
+test('rule local-path: a public repo, in any case, passes', () => {
+  assert.deepEqual(rules(`~/${GH}/open-thing/skills`), []);
+  assert.deepEqual(rules(`~/${GH}/Open-Thing`), []);
+  assert.deepEqual(rules(`~/${GH}/mixed-case-thing`), []);
+});
+
+test('rule local-path: trailing dots and a trailing .git are trimmed', () => {
+  assert.deepEqual(rules(`clone into ~/${GH}/open-thing.`), []);
+  assert.deepEqual(rules(`~/${GH}/open-thing.git`), []);
+  assert.deepEqual(rules(`~/${GH}/secret-sauce.git`), ['local-path:secret-sauce']);
+});
+
+test('rule local-path: a ~/GitHub/<org>/<repo> layout is checked by org-repo, not as repo <org>', () => {
+  assert.deepEqual(rules(`~/${GH}/${ORG}/open-thing`), []);
+  assert.deepEqual(rules(`~/${GH}/${ORG.toLowerCase()}/${FAKE}`), [`org-repo:${FAKE}`]);
+});
+
+test('rule local-path: github.com URLs and .github directories are not clone paths', () => {
+  assert.deepEqual(rules('https://github.com/github/docs and .github/workflows/ci.yml'), []);
+  assert.deepEqual(rules(`a ${GH}/Actions setup`), []);
+});
+
+test('rule local-path: every clone-path anchor is a finding', () => {
+  assert.deepEqual(rules(`\${HOME}/${GH}/${FAKE}`), [`local-path:${FAKE}`]);
+  assert.deepEqual(rules(`/home/me/${GH}/${FAKE}`), [`local-path:${FAKE}`]);
+  assert.deepEqual(rules(`C:/Users/me/${GH}/${FAKE}`), [`local-path:${FAKE}`]);
+  assert.deepEqual(rules(`file:///Users/me/${GH}/${FAKE}`), [`local-path:${FAKE}`]);
+  assert.deepEqual(rules(`"~/${GH}/${FAKE}"`), [`local-path:${FAKE}`]);
+});
+
+test('rule local-path: a GitHub path segment with no clone-path anchor is not a finding', () => {
+  assert.deepEqual(rules(`version control (Git/${GH}/GitLab)`), []);
+  assert.deepEqual(rules(`https://github.com/${GH}/docs`), []);
+  assert.deepEqual(rules(`https://example.com/training/${GH}/intro`), []);
+  assert.deepEqual(rules(`C:/Program Files/${GH}/Desktop`), []);
+  assert.deepEqual(rules(`https://example.com/home/me/${GH}/${FAKE}`), []);
+  assert.deepEqual(rules(`foo~/${GH}/${FAKE}`), []);
+});
+
+test('rule local-path: a digit or underscore right before the anchor is part of a word, not an anchor', () => {
+  assert.deepEqual(rules(`https://example.com/v2/home/me/${GH}/${FAKE}`), []);
+  assert.deepEqual(rules(`https://example.com/v_/home/me/${GH}/${FAKE}`), []);
+  assert.deepEqual(rules(`2~/${GH}/${FAKE}`), []);
+  assert.deepEqual(rules(`_~/${GH}/${FAKE}`), []);
+});
+
+test('rule local-path: an empty directory segment (a doubled slash) is not a path segment', () => {
+  assert.deepEqual(rules(`~//${GH}/${FAKE}`), []);
+});
+
+test('rule local-path: only a GitHub directory is a clone root, not GitLab', () => {
+  const GL = ['Git', 'Lab'].join('');
+  assert.deepEqual(rules(`~/${GL}/${FAKE}`), []);
+  assert.deepEqual(rules(`/Users/me/${GL}/${FAKE}`), []);
+});
+
+test('rule local-path: a placeholder or a bare .git names nothing and passes', () => {
+  assert.deepEqual(rules(`~/${GH}/...`), []);
+  assert.deepEqual(rules(`~/${GH}/.git`), []);
+});
+
+test('rule local-path: only a trailing .git is trimmed, not one inside the name', () => {
+  assert.deepEqual(rules(`~/${GH}/x.github.io`), ['local-path:x.github.io']);
+});
+
+test('rule local-path: up to two directories between the home anchor and GitHub/ are a finding', () => {
+  assert.deepEqual(rules(`~/Documents/${GH}/${FAKE}`), [`local-path:${FAKE}`]);
+  assert.deepEqual(rules(`/Users/me/Documents/${GH}/${FAKE}`), [`local-path:${FAKE}`]);
+  assert.deepEqual(rules(`C:/Users/me/Documents/${GH}/${FAKE}`), [`local-path:${FAKE}`]);
+  assert.deepEqual(rules(`/Users/me/src/${GH}/${FAKE}`), [`local-path:${FAKE}`]);
+  assert.deepEqual(rules(`~/code/work/${GH}/${FAKE}`), [`local-path:${FAKE}`]);
+});
+
+test('rule local-path: a clone three directories below the home anchor is a documented limit', () => {
+  assert.deepEqual(rules(`~/a/b/c/${GH}/${FAKE}`), []);
+});
+
+test('rule local-path: the GitHub and Users segments match in any case', () => {
+  assert.deepEqual(rules(`~/${GH.toLowerCase()}/${FAKE}`), [`local-path:${FAKE}`]);
+  assert.deepEqual(rules(`c:/users/me/${GH}/${FAKE}`), [`local-path:${FAKE}`]);
+});
+
+test('rule local-path: a relative path through a home directory is a finding', () => {
+  assert.deepEqual(rules(`../Users/me/${GH}/${FAKE}`), [`local-path:${FAKE}`]);
+});
+
+test('rule local-path: a repo name with an underscore or a digit is read in full', () => {
+  assert.deepEqual(rules(`~/${GH}/repo_2`), ['local-path:repo_2']);
+});
+
+test('rule local-path: a user or directory segment never spans a space', () => {
+  assert.deepEqual(rules(`homes live under /Users/ or the shared/${GH}/setup page`), []);
+  assert.deepEqual(rules(`see /home/me/notes and the docs/${GH}/setup page`), []);
+});
+
+test('rule local-path: a later clone path on the same line does not hide an earlier one', () => {
+  assert.deepEqual(rules(`~/${GH}/secret-sauce,~/${GH}/open-thing`), ['local-path:secret-sauce']);
+  assert.deepEqual(rules(`~/${GH}/secret-sauce,~/${GH}/${FAKE}`), [
+    'local-path:secret-sauce',
+    `local-path:${FAKE}`,
+  ]);
+});
+
+test('rule local-path: a nested github/ folder inside a clone does not hide the clone name', () => {
+  assert.deepEqual(rules(`~/${GH}/secretx/github/.github/x`), ['local-path:secretx', 'local-path:.github']);
+});
+
+test('rule local-path: a public clone name before a nested GitHub/ does not hide the later name', () => {
+  assert.deepEqual(rules(`~/${GH}/open-thing/${GH}/secret-sauce`), ['local-path:secret-sauce']);
+});
+
+test('rule local-path: a clone named GitHub does not hide the name after it', () => {
+  assert.deepEqual(rules(`~/${GH}/${GH.toLowerCase()}/secret-sauce`), ['local-path:github', 'local-path:secret-sauce']);
+  assert.deepEqual(rules(`/home/me/Documents/${GH}/${GH}/${FAKE}`), [`local-path:${GH}`, `local-path:${FAKE}`]);
+  assert.ok(rules(`~/${GH}/${GH}/x,~/${GH}/open-thing`).includes('local-path:x'));
+});
+
 test('one reference that several rules see is reported once per rule, not per match', () => {
   const found = rules(`${FAKE_PLUGIN}${HASH}90001 and ${FAKE_PLUGIN}${HASH}90002 on one line`);
   assert.deepEqual(found.sort(), [
