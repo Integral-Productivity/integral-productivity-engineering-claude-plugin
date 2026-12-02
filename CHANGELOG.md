@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.34.2](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.34.1...v0.34.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* **fix-queue:** carry ce-work blocks across rounds, REST visibility check, docs in the scope fence ([#233](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/233)) ([c9b57b3](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/c9b57b38c927ecd90d4c0e62f7aad9b2fbf3fa92))
+
 ## [0.34.1](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.34.0...v0.34.1) (2026-12-02)
 
 
