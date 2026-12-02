@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.34.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.33.0...v0.34.0) (2026-12-02)
+
+
+### Features
+
+* **fix-queue:** accept a lead-authored plans arg and skip blocked issues ([#213](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/213)) ([3e04913](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/3e04913482d5e06772b21edca61177f9f22823cd))
+
+
+### Bug Fixes
+
+* **ci:** read the release PEM with the scoped public token and mask every line ([#222](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/222)) ([26b5fbe](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/26b5fbe4c79b3bb09ecfbd2c9607270ea6d21cea)), closes [#218](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/218)
+
 ## [0.33.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.32.0...v0.33.0) (2026-11-23)
 
 
