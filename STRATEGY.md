@@ -9,7 +9,7 @@ that this file keeps its sections.
 Help agents and people follow Integral Productivity's engineering practice
 across the life of a repository and the life of a unit of work. The standard
 (CI tiers, reusable workflows, rulesets) lives in
-[`devops-excellence`](https://github.com/Integral-Productivity/devops-excellence).
+the org's DevOps standard repository (devops-excellence).
 This plugin is the agent-side companion: it makes agents reach for that
 standard, and it owns the sequences that turn a tracked issue into a checked
 fix.
