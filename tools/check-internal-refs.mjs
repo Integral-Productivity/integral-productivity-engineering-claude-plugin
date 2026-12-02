@@ -24,10 +24,22 @@
 //                     literal angle brackets, names nothing and passes.
 //   plugin-name       any <name>-claude-plugin token not in publicRepos
 //   cross-repo-issue  <hyphenated-name>#<digits> where the name is not in publicRepos
+//   local-path        a local clone path /GitHub/<name> (~/GitHub/<name>/...,
+//                     $HOME/GitHub/<name>, /Users/<you>/GitHub/<name>), with an
+//                     optional .git, where <name> is not in publicRepos. A
+//                     ~/GitHub/<org>/<repo> layout is left to org-repo. It fails
+//                     closed, so a clone of a third-party repo is a finding too.
+//
+// A false positive, such as github.com/orgs/<org>/projects/N read as repo
+// "projects", or an ADR-<n>#<digits> section link read as a repo, is fixed by
+// rewriting the reference. Never add a name that is not a public org repo to
+// publicRepos.
 //
 // Not caught (accepted limits). Catching the first group would mean listing
 // internal names; the second group is evasion-shaped, not accidental:
 //   - a bare one-word internal name, with no org prefix and no -claude-plugin suffix
+//   - GitHub Pages URLs, <org>.github.io/<name>
+//   - a clone path whose directory is not spelled GitHub (~/github/<name>, ~/src/<name>)
 //   - <word>#N shorthand where <word> is a one-word name (PR#N, issue#N pass)
 //   - a bare hyphenated internal name with no org prefix, suffix or #N
 //   - names written with Unicode hyphens, spaces or underscores instead of "-"
@@ -69,6 +81,10 @@ export function scanText(text, config) {
   // Not followed by another name character: ADR-030-claude-plugin-repo-naming is a file name.
   const plugin = /[A-Za-z0-9][A-Za-z0-9._-]*-claude-plugin(?![A-Za-z0-9_-])/gi;
   const crossRepo = /([A-Za-z][A-Za-z0-9._]*(?:-[A-Za-z0-9._]+)+)#\d+/g;
+  // Case-sensitive on purpose: the clone-directory convention is "GitHub", and
+  // a lowercase match would read github.com/github/<repo> URLs as clone paths.
+  const localPath = /\/GitHub\/([A-Za-z0-9._-]+)/g;
+  const org = config.org.toLowerCase();
 
   const findings = [];
   text.split(/\r?\n/).forEach((line, i) => {
@@ -89,6 +105,11 @@ export function scanText(text, config) {
     for (const m of line.matchAll(crossRepo)) {
       const name = trimDots(m[1]);
       if (!pub.has(name.toLowerCase())) add('cross-repo-issue', name);
+    }
+    for (const m of line.matchAll(localPath)) {
+      const repo = trimDots(m[1]).replace(/\.git$/i, '');
+      // ~/GitHub/<org>/<repo>: the org-repo rule already checks <repo>.
+      if (repo && repo.toLowerCase() !== org && !pub.has(repo.toLowerCase())) add('local-path', repo);
     }
   });
   return findings;
@@ -150,7 +171,7 @@ function main(argv) {
   const findings = scanFiles(files, config, root);
   for (const f of findings) console.log(`${f.file}:${f.line}: ${f.rule}: ${f.token}`);
   if (findings.length) {
-    console.log(`\n${findings.length} reference(s) to non-public repos. Cite them generically ("a sibling internal plugin"), or, if the repo is public, add it to publicRepos in tools/internal-refs.config.json.`);
+    console.log(`\n${findings.length} reference(s) to non-public repos. Cite them generically ("a sibling internal plugin"), or, if the repo is public, add it to publicRepos in tools/internal-refs.config.json. A token that is not a repo is a false positive: rewrite the reference; never add it to publicRepos.`);
     return 1;
   }
   console.log(`ok: ${files.length} file(s) checked, no references to non-public repos`);
