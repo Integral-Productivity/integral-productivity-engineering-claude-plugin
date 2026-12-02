@@ -353,7 +353,7 @@ So every item in `readyToOpen` carries `leadReview`:
 ```json
 { "required": true, "sha": "<verified sha>", "base": "<base>",
   "invoke": { "skill": "compound-engineering:ce-code-review",
-              "args": "mode:agent base:<base>" } }
+              "args": "mode:agent depth:full base:<base>" } }
 ```
 
 Before the adversary review and before any push, the lead runs that skill
@@ -363,20 +363,24 @@ control as the verifier's requirement 2. The lead reads every reviewer
 artifact from the run directory, not only the in-band returns (see
 `docs/solutions/workflow-issues/ce-code-review-reviewer-handbacks-fail-read-run-dir.md`).
 
-- **No unresolved BLOCKING finding:** the item is push-ready. Go on to the
-  adversary review.
-- **A BLOCKING finding:** do not push. Send it to the item's fixer as
+`depth:full` matters: without it, `ce-code-review` sizes itself and picks
+its lite path for a small diff, which dispatches no reviewer subagents and
+is no deeper than the verifier's degraded review.
+
+- **No unresolved P0 or P1 finding, and a verdict other than `Not ready`:**
+  the item is push-ready. Go on to the adversary review.
+- **A P0 or P1 finding, or a `Not ready` verdict:** do not push. Send it to the item's fixer as
   REWORK, through the foreground fixer and verifier pair (the `fixer` and
   `verifier` agent profiles). The fixer commits on the same branch, the
   verifier re-verifies the new SHA, and the lead runs this review again on
   that SHA. fix-queue's `mode: 'reverify'` does not fit this path: it
   requires a new base, and a rework on the same base has none.
-- **SHOULD-FIX and NOTE findings:** the lead decides, and records any it
+- **P2 and P3 findings:** the lead decides, and records any it
   leaves open in the pull request body.
 
 A foreground lead without the Workflow tool (issue #225) runs the same step:
 after its verifier sends VERIFIED for a SHA, it runs `ce-code-review
-mode:agent base:<base>` on that SHA before the adversary review and the
+mode:agent depth:full base:<base>` on that SHA before the adversary review and the
 pull request. The verifier's VERIFIED is still required; the lead's review
 is added after it, not in its place.
 

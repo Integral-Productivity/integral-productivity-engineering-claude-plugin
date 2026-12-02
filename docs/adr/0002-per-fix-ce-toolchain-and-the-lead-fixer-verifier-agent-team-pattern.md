@@ -160,8 +160,8 @@ Refinements to the profiles found during the runs are tracked separately:
   this limit is no longer accepted.) The gap is wider than the workflow: cloud sessions set
   the subagent spawn depth to 1, so a verifier started with the Agent tool has no Agent tool
   either, and its review is degraded too. Only the top-level lead can run `ce-code-review` at
-  full depth. So the lead now runs `ce-code-review mode:agent base:<base>` on the exact
-  VERIFIED SHA before the adversary review and any pull request, and a BLOCKING finding
+  full depth. So the lead now runs `ce-code-review mode:agent depth:full base:<base>` on the
+  exact VERIFIED SHA before the adversary review and any pull request, and a P0 or P1 finding
   goes back to the fixer as REWORK. fix-queue's report carries this as `leadReview` on every
   ready item. The verifier's degraded review and the workflow's adversarial pass stay. Two
   alternatives were rejected: copying `ce-code-review`'s reviewer personas into workflow

@@ -92,6 +92,12 @@ export const PINS = [
     text: '"coverage": {"depth": "lite | focused | full"}',
     backs: 'verifier requirement 3: report coverage `depth`',
   },
+  {
+    id: 'review-depth-full',
+    file: 'ce-code-review/references/modes-and-output.md',
+    text: "| `depth:full` | `depth:full` | **Force the full spine**",
+    backs: 'fix-queue leadReview: the lead forces a full-depth review with `depth:full` (issue #230)',
+  },
 ];
 
 export function checkPins(skillsDir, pins = PINS) {
