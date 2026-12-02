@@ -769,6 +769,10 @@ async function fixOne(item) {
       if (!verdict || typeof verdict.verdict !== 'string') {
         return { number: item.number, outcome: 'blocked', reason: 'verifier returned no verdict', sha: shaText(submission.sha), branch: item.branch, worktree: item.worktree, history }
       }
+      // Only the workflow's own REWORK objects above may carry fromWorkflow:
+      // the schema allows extra keys, and a workflow verdict's sha is printed
+      // outside a fence in the next fixer prompt.
+      verdict = { ...verdict, fromWorkflow: false }
     }
     history.push({ round, sha: shaText(submission.sha), verdict: clean(verdict.verdict, 40) })
     if (verdict.verdict === 'VERIFIED') {
