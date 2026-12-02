@@ -52,8 +52,18 @@ name: release-please
 #   vars.IP_RELEASER_APP_CLIENT_ID   — alphanumeric Iv23li..., consumed by
 #                                      actions/create-github-app-token@v3
 #                                      (org var, ALL)
-#   secrets.OP_SERVICE_ACCOUNT_TOKEN — 1P service account token, read-only on
-#                                      the ip-automation vault (org secret)
+#   secrets.OP_RELEASER_PUBLIC_TOKEN — scoped 1P service account token, read-only
+#                                      on op://ip-automation-public/ip-releaser/
+#                                      private_key alone (org secret, ALL;
+#                                      ip-bots ADR-030). Never use the
+#                                      vault-wide OP_SERVICE_ACCOUNT_TOKEN here:
+#                                      it is private-repos-only and this repo
+#                                      is public (#218).
+#
+# The PEM is masked line by line. `::add-mask::` registers one line, so a
+# single mask of the whole PEM leaves its body lines unmasked when the
+# token step echoes its inputs, and this repo's logs are public
+# (ip-bots#330, devops-excellence#133).
 #
 # Soft-failure contract: if credentials are absent, the PEM read fails,
 # or token-mint fails, an annotation is emitted and the job exits 0. This
@@ -103,15 +113,23 @@ jobs:
         if: steps.app_id_check.outputs.ready == 'true'
         continue-on-error: true
         env:
-          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_RELEASER_PUBLIC_TOKEN }}
         run: |
           set +e
-          PEM=$(op read "op://ip-automation/ip-releaser/private_key" 2>/dev/null)
-          if [ -z "$PEM" ]; then
-            echo "::error::Failed to read PEM from 1P (missing vault item op://ip-automation/ip-releaser/private_key, expired OP_SERVICE_ACCOUNT_TOKEN, or 1P outage). See Integral-Productivity/ip-bots/docs/runbooks/migrate-to-1password.md for vault provisioning."
+          if [ -z "$OP_SERVICE_ACCOUNT_TOKEN" ]; then
+            echo "::error::secrets.OP_RELEASER_PUBLIC_TOKEN is empty in this job. Check that the org secret exists and that its repository access includes this repo (#218)."
             exit 1
           fi
-          echo "::add-mask::$PEM"
+          PEM=$(op read "op://ip-automation-public/ip-releaser/private_key" 2>/dev/null)
+          if [ -z "$PEM" ]; then
+            echo "::error::Failed to read PEM from 1P (missing vault item op://ip-automation-public/ip-releaser/private_key, expired OP_RELEASER_PUBLIC_TOKEN, or 1P outage). See Integral-Productivity/ip-bots/docs/runbooks/migrate-to-1password.md for vault provisioning."
+            exit 1
+          fi
+          # Mask every line: ::add-mask:: is line-oriented (ip-bots#330).
+          while IFS= read -r line; do
+            [ -z "$line" ] && continue
+            echo "::add-mask::$line"
+          done <<< "$PEM"
           {
             echo "private-key<<EOF_PEM"
             echo "$PEM"
@@ -124,7 +142,7 @@ jobs:
           steps.app_id_check.outputs.ready == 'true'
           && steps.pem.outcome == 'success'
         continue-on-error: true
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.IP_RELEASER_APP_CLIENT_ID }}
           private-key: ${{ steps.pem.outputs.private-key }}
@@ -132,11 +150,11 @@ jobs:
       - name: Error if token generation failed
         if: steps.app-token.outcome == 'failure'
         run: |
-          echo "::error::App token generation failed — PEM was successfully read from 1P at op://ip-automation/ip-releaser/private_key, but actions/create-github-app-token@v3 still failed. Check that vars.IP_RELEASER_APP_CLIENT_ID is set at the org level and that the ip-releaser App is installed on this repo."
+          echo "::error::App token generation failed — PEM was successfully read from 1P at op://ip-automation-public/ip-releaser/private_key, but actions/create-github-app-token still failed. Check that vars.IP_RELEASER_APP_CLIENT_ID is set at the org level and that the ip-releaser App is installed on this repo."
 
       - name: Run release-please
         if: steps.app-token.outcome == 'success'
-        uses: googleapis/release-please-action@v5
+        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
         with:
           token: ${{ steps.app-token.outputs.token }}
           config-file: release-please-config.json
