@@ -1,0 +1,22 @@
+.github/workflows/claude.yml
+  s_9bc8a30502bfa9::t_326a28f5129a47 37
+.github/workflows/auto-merge.yml
+  s_9bc8a30502bfa9::t_326a28f5129a47 44
+  s_9bc8a30502bfa9::t_44893b582cf85c 45-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "96aa9ba7235efb37cd614eb710594e60c9723a16",
+  "prompts": {},
+  "sessions": {
+    "s_9bc8a30502bfa9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5ad7ec2b-0752-43de-b89f-07b1de077809",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Kraig Parkinson <kraigparkinson@integralproductivity.com>"
+    }
+  }
+}
