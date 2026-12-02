@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.34.4](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.34.3...v0.34.4) (2026-12-02)
+
+
+### Bug Fixes
+
+* pin fix-queue REWORK SHAs and catch home-anchored clone paths in the internal-refs lint ([#242](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/242)) ([13843e5](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/13843e5f54d373dab62947298aac92fa91859dcf))
+
 ## [0.34.3](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.34.2...v0.34.3) (2026-12-02)
 
 
