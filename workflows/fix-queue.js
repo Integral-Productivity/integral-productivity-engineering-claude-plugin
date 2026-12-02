@@ -543,7 +543,7 @@ Submission: do NOT use SendMessage. Your final output IS your submission: fill e
       : ''
     return `You are the fixer for this issue. This is a field-only retry ${round === 0 ? 'of your first submission' : `within REWORK round ${round} of ${MAX_REWORK}`}. The fix-queue workflow's own check (not the verifier; the submission never reached it) found missing or invalid submission fields. A field-only retry does not use a rework round. Each issue gets one; another field failure uses a round. Correct the submission. Change code only if a field cannot be made true without it, and then through ce-work with new commits; never amend, rebase or reset a commit you already submitted.
 
-The workflow's own check, verbatim:
+The workflow's own check of submitted SHA ${fieldCheck.sha}, verbatim:
 ${fence('verdict', fieldCheck.report_text)}
 ${opener}
 Your previous submission, verbatim:
@@ -554,7 +554,7 @@ ${common}`
   if (round === 0) return `You are the fixer for this issue.\n\n${common}`
   const prevSha = shaText(previous.sha)
   const source = verdict.fromWorkflow
-    ? `The fix-queue workflow's own check on your previous submission (not the verifier; the submission never reached it)`
+    ? `The fix-queue workflow's own check of submitted SHA ${verdict.sha} on your previous submission (not the verifier; the submission never reached it)`
     : `Verifier's verdict on ${prevSha}, verbatim`
   return `You are the fixer for this issue. This is REWORK round ${round} of ${MAX_REWORK}. Fix every BLOCKING finding below with new commits on the same branch, through ce-work, with a fresh plan file; never amend, rebase or reset a commit you already submitted${prevSha === '(no valid SHA)' ? '' : ` (${prevSha})`}.
 ${EARLIER_BLOCKS}

@@ -808,3 +808,14 @@ test('67. issue #230: a re-VERIFIED item requires the lead review on the rebased
   const { report } = await scenario('lead-review-rv', { admitted: [], args: RV_ARGS(), fixer: NO_FIXER, verifier: () => ({ verdict: 'VERIFIED', sha: H('rebased'), findings: [], report_text: 'ok' }) });
   assert.deepEqual(report.readyToOpen[0].leadReview, LEAD_REVIEW(H('rebased'), 'd'.repeat(40)));
 });
+test('68. issue #129: a workflow-generated REWORK names the trimmed SHA it checked, in the retry and the rework prompt', async () => {
+  // Valid but whitespace-padded SHAs, each submission missing a field: the
+  // first failure is the field-only retry, the second is returned as a round.
+  const tagOf = (r, retry) => `s${r}${retry ? 'r' : ''}`;
+  const { prompts } = await scenario('fieldsha', { admitted: [item(113, ['a'])], fixer: (n, r, p, retry) => SUB(n, tagOf(r, retry), { sha: ` ${H(tagOf(r, retry))} `, verified_tree: 'abc' }), verifier: () => assert.fail('an incomplete submission must not reach the verifier') });
+  const retry = outsideFencesOf(prompts.find((p) => p.label === 'fixer #113 r0 retry').prompt);
+  assert.ok(retry.includes(`check of submitted SHA ${H('s0')},`), 'the field-only retry names the trimmed SHA it checked');
+  const r1 = outsideFencesOf(prompts.find((p) => p.label === 'fixer #113 r1').prompt);
+  assert.ok(r1.includes(`check of submitted SHA ${H('s0r')} on your previous submission`), 'the rework round names the trimmed SHA the workflow returned');
+  for (const p of [retry, r1]) assert.ok(!/submitted SHA \s/.test(p), 'no padded SHA in the workflow check line');
+});
