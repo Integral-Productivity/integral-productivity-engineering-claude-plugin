@@ -87,7 +87,9 @@ It fails closed on a public allowlist: an `Integral-Productivity/<name>` referen
 with an optional `.git`, URLs and `@integral-productivity/<name>` npm scopes included), a
 `<name>-claude-plugin` token, a hyphenated `<name>#N`, or a local clone path
 `~/GitHub/<name>` that starts at a home directory (also `$HOME/`, `${HOME}/`,
-`/Users/<you>/`, `/home/<you>/` and `C:/Users/<you>/`) is a finding unless the repo is listed as public in `tools/internal-refs.config.json`. A new or unknown
+`/Users/<you>/`, `/home/<you>/` and `C:/Users/<you>/`), with up to two directories before
+`GitHub/` (`~/Documents/GitHub/<name>`) and in any case (`~/github/<name>`, `c:/users/<you>/`),
+is a finding unless the repo is listed as public in `tools/internal-refs.config.json`. A new or unknown
 repo counts as internal until someone adds it there, so a clone path to a third-party repo is
 a finding too; `~/GitHub/<org>/<repo>` is checked as `<org>/<repo>`, and a `GitHub` segment with no
 home-directory anchor (`Git/GitHub/GitLab`, `C:/Program Files/GitHub/Desktop`) is not a clone
@@ -106,7 +108,9 @@ without naming the repos: a bare one-word internal name with no org prefix and n
 `-claude-plugin` suffix, `<word>#N` shorthand with a one-word name, and a bare hyphenated name
 with neither prefix, suffix nor `#N`. Some accidental shapes have no rule yet, and a rule
 for any of them would need no names: GitHub Pages URLs (`<org>.github.io/<name>`), a clone
-path whose directory is not spelled `GitHub` (`~/github/<name>`, `~/src/<name>`), a backslash
+path whose directory is not named `GitHub` (`~/src/<name>`), a clone more than two
+directories below the home directory, a user name that contains a space
+(`C:/Users/John Smith/GitHub/<name>`), a quoted `"$HOME"/GitHub/<name>`, a backslash
 clone path (`C:\Users\<you>\GitHub\<name>`), a relative `GitHub/<name>` with no anchor, and a
 `GitHub/<name>` clone under any other root (`/root/`, `/opt/`, `%USERPROFILE%`, or a WSL
 `/mnt/c/Users/<you>/` path). It also does not
