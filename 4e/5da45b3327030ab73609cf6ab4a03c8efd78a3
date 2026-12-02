@@ -1,0 +1,19 @@
+tools/claude-workflow-gate.test.mjs
+  s_9bc8a30502bfa9::t_ec42e67f4489bb 1-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4e5da45b3327030ab73609cf6ab4a03c8efd78a3",
+  "prompts": {},
+  "sessions": {
+    "s_9bc8a30502bfa9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5ad7ec2b-0752-43de-b89f-07b1de077809",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Kraig Parkinson <kraigparkinson@integralproductivity.com>"
+    }
+  }
+}
