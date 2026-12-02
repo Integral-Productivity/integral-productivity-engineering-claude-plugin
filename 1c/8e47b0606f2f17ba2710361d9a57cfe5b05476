@@ -1,0 +1,23 @@
+.github/workflows/release-please.yml
+  s_9bc8a30502bfa9::t_c17f4ff80f3e71 116,119-123,125,128-132
+  s_9bc8a30502bfa9::t_b4c3dfa4655a95 145
+  s_9bc8a30502bfa9::t_5ed361d7734c64 153
+  s_9bc8a30502bfa9::t_c4b617afd9cb83 55-66
+  s_9bc8a30502bfa9::t_4864fd2c3ca85c 157
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1c8e47b0606f2f17ba2710361d9a57cfe5b05476",
+  "prompts": {},
+  "sessions": {
+    "s_9bc8a30502bfa9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5ad7ec2b-0752-43de-b89f-07b1de077809",
+        "model": "unknown"
+      },
+      "human_author": "Kraig Parkinson <kraigparkinson@integralproductivity.com>"
+    }
+  }
+}
