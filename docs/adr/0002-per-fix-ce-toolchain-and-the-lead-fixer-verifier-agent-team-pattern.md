@@ -86,12 +86,14 @@ evasion, and its "Not caught" list says so.
 It fails closed on a public allowlist: an `Integral-Productivity/<name>` reference (any case,
 with an optional `.git`, URLs and `@integral-productivity/<name>` npm scopes included), a
 `<name>-claude-plugin` token, a hyphenated `<name>#N`, or a local clone path
-`~/GitHub/<name>` (also `$HOME/GitHub/<name>` and `/Users/<you>/GitHub/<name>`) is a finding
-unless the repo is listed as public in `tools/internal-refs.config.json`. A new or unknown
+`~/GitHub/<name>` that starts at a home directory (also `$HOME/`, `${HOME}/`,
+`/Users/<you>/`, `/home/<you>/` and `C:/Users/<you>/`) is a finding unless the repo is listed as public in `tools/internal-refs.config.json`. A new or unknown
 repo counts as internal until someone adds it there, so a clone path to a third-party repo is
-a finding too; `~/GitHub/<org>/<repo>` is checked as `<org>/<repo>`. A false positive, such
-as `github.com/orgs/<org>/projects/N` read as repo `projects`, is fixed by rewriting the
-reference, never by adding a name that is not a public org repo to `publicRepos`. A
+a finding too; `~/GitHub/<org>/<repo>` is checked as `<org>/<repo>`, and a `GitHub` segment with no
+home-directory anchor (`Git/GitHub/GitLab`, `C:/Program Files/GitHub/Desktop`) is not a clone
+path. `publicRepos` holds only public repos of the org; any other finding, including a
+third-party clone path and a false positive such as `github.com/orgs/<org>/projects/N` read
+as repo `projects`, is fixed by rewriting the reference. A
 placeholder such as `@integral-productivity/<pkg>`, with literal angle brackets, names nothing
 and passes. The files that config excludes are skipped, each with its reason; genericising
 them is tracked in
@@ -102,9 +104,12 @@ a short, guessable name confirms the name to anyone who guesses it, so an earlie
 blocklist was dropped. The cost is a set of accepted limits. The check cannot see these
 without naming the repos: a bare one-word internal name with no org prefix and no
 `-claude-plugin` suffix, `<word>#N` shorthand with a one-word name, and a bare hyphenated name
-with neither prefix, suffix nor `#N`. Two accidental shapes have no rule yet, and a rule for
-either would need no names: GitHub Pages URLs (`<org>.github.io/<name>`), and a clone path
-whose directory is not spelled `GitHub` (`~/github/<name>`, `~/src/<name>`). It also does not
+with neither prefix, suffix nor `#N`. Some accidental shapes have no rule yet, and a rule
+for any of them would need no names: GitHub Pages URLs (`<org>.github.io/<name>`), a clone
+path whose directory is not spelled `GitHub` (`~/github/<name>`, `~/src/<name>`), a backslash
+clone path (`C:\Users\<you>\GitHub\<name>`), a relative `GitHub/<name>` with no anchor, and a
+`GitHub/<name>` clone under any other root (`/root/`, `/opt/`, `%USERPROFILE%`, or a WSL
+`/mnt/c/Users/<you>/` path). It also does not
 match shapes that are evasion rather than accident: names spelled with Unicode hyphens, spaces
 or underscores, `-claude-plugins` and suffixed plugin names, a slash escaped as `%2F` or
 `\/`, a zero-width character or fullwidth slash around the slash, and spelling variants of the
