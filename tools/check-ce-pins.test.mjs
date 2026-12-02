@@ -234,3 +234,9 @@ test('CLI exits 2 when --project is given and the registry cannot be read', () =
     for (const d of [dir, cache, src]) rmSync(d, { recursive: true, force: true });
   }
 });
+
+test('issue #230: the depth:full token the lead review passes to ce-code-review is pinned', () => {
+  const pin = PINS.find((p) => p.id === 'review-depth-full');
+  assert.ok(pin, 'a pin backs fix-queue leadReview depth:full');
+  assert.equal(pin.file, 'ce-code-review/references/modes-and-output.md');
+});
