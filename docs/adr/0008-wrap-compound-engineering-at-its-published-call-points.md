@@ -4,7 +4,7 @@ Date: 2026-12-02
 
 ## Status
 
-Proposed
+Accepted (2026-12-02, by the owner). Proposed 2026-12-02.
 
 Provenance: GitHub issue #217. The boundary came from a point-of-view review on
 2026-12-01. The owner chose on 2026-12-02 to record it now, with #215, and to
