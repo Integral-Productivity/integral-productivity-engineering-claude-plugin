@@ -1,0 +1,22 @@
+tools/workflow-secret-masks.test.mjs
+  s_9bc8a30502bfa9::t_16ad7a01afccea 1-59
+docs/solutions/security-issues/multi-line-secret-add-mask-leaks-key-body.md
+  s_9bc8a30502bfa9::t_c028caea076f1b 1,3-70
+  s_9bc8a30502bfa9::t_f28d0de7e99529 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "572fdeefb5d5c4b13e7d6c132721d0d0ed96dfc2",
+  "prompts": {},
+  "sessions": {
+    "s_9bc8a30502bfa9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5ad7ec2b-0752-43de-b89f-07b1de077809",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Kraig Parkinson <kraigparkinson@integralproductivity.com>"
+    }
+  }
+}
