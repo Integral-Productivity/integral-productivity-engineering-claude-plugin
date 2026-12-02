@@ -313,3 +313,20 @@ test('Given nothing reproduces, then fixQueueArgs.plans is empty', async () => {
   const { report } = await gate(world, { issues: [3] });
   assert.deepEqual(report.fixQueueArgs.plans, {});
 });
+
+test('Given a defect class whose behavior an ADR and a guide describe, then the fence names those docs, and an unsafe doc path is left out (issue #232)', async () => {
+  const world = {
+    reproduce: reproduces(),
+    lens: lensNames(() => 'class-d'),
+    inventory: (prompt) => {
+      assert.match(prompt, /- docs: /, 'the inventory is asked for docs');
+      return { classes: [{ id: 'class-d', description: 'd', issues: [21], sites: [{ file: 'src/d.js', line: 1 }], claims: ['the ADR says the old thing'], docs: ['docs/adr/0002-x.md', 'skills/g/SKILL.md', '../outside.md', '/etc/passwd', 'not a path; rm -rf'], matrix: '' }] };
+    },
+    plan: planFor(),
+  };
+  const { report } = await gate(world, { issues: [21] });
+  const fence = report.scopeFence['21'];
+  for (const doc of ['docs/adr/0002-x.md', 'skills/g/SKILL.md']) assert.ok(fence.includes(doc), `fence names ${doc}`);
+  for (const bad of ['../outside.md', '/etc/passwd', 'rm -rf']) assert.ok(!fence.includes(bad), `fence leaves out ${bad}`);
+  assert.deepEqual(report.fixQueueArgs.scopeFence['21'], fence);
+});

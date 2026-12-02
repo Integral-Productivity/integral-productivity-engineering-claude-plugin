@@ -172,6 +172,17 @@ fix-queue. See [`root-cause-gate-guide`](../../root-cause-gate-guide/SKILL.md).
      silently dropped. The dispatch is never written by hand. The verifier's
      header also names the main checkout and the scratch directory, which its
      profile needs for its own detached worktrees.
+   - **The workflow carries every round's ce-work blocks** (issue #229).
+     Each round is a fresh fixer agent, so a rework fixer reports only the
+     blocks of its own round. The workflow keeps every `ce_work_result` it
+     receives for the issue, in order and without exact duplicates, and
+     relays the whole list to the verifier in its own data fence. The
+     verifier's check 2 (containment) reads all of them together, so a file
+     changed in round 0 stays covered by round 0's block.
+   - **Every dispatch names the visibility call** (issue #231): `gh api
+     "repos/<repo>" --jq '.visibility | ascii_upcase'`. It is a REST call;
+     the GraphQL-backed `gh repo view` returns 403 in cloud sessions, which
+     failed every egress gate closed.
    - At most 2 rework rounds. A review still at REWORK after round 2, or a
      `LEAD DECISION` or `ESCALATE` verdict, ends the item as escalated, never
      a third round. A VERIFIED verdict for a SHA other than the submitted one

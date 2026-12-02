@@ -766,3 +766,29 @@ test('62. admission skips an issue blocked by an open issue, before claiming it,
   assert.match(admit, /"blocked by #N" or "depends on #N"/);
   assert.ok(admit.indexOf('dependencies/blocked_by') < admit.indexOf('Claim it:'), 'the blocked-by check comes before the claim');
 });
+test('64. issue #229: a rework verifier prompt carries every ce-work block from every round, not only the latest', async () => {
+  const { report, prompts } = await scenario('blocks', {
+    admitted: [item(64, ['a'])],
+    fixer: (n, r) => SUB(n, `s${r}`, { ce_work_result: `CEBLOCK-ROUND-${r}` }),
+    verifier: (n, r) => r === 0
+      ? { verdict: 'REWORK', sha: H('s0'), findings: [{ severity: 'BLOCKING', text: 'x' }], report_text: 'fix x' }
+      : { verdict: 'VERIFIED', sha: H('s1'), findings: [], report_text: 'ok' },
+  });
+  assert.equal(report.readyToOpen[0].sha, H('s1'));
+  const v1 = prompts.find((p) => p.label === 'verifier #64 r1').prompt;
+  assert.ok(v1.includes('CEBLOCK-ROUND-0'), 'the round-0 block reaches the round-1 verifier');
+  assert.ok(v1.includes('CEBLOCK-ROUND-1'), 'the round-1 block reaches the round-1 verifier');
+  const f1 = prompts.find((p) => p.label === 'fixer #64 r1').prompt;
+  assert.match(f1, /workflow carries the ce-work blocks of earlier rounds/, 'the fixer is told it reports only this round');
+  for (const p of [f1, v1]) assert.ok(p.includes(`gh api "repos/O/r" --jq '.visibility | ascii_upcase'`), 'every dispatch names the REST visibility call (issue #231)');
+});
+test('65. issue #229: a block resubmitted unchanged on a field-only retry is relayed once', async () => {
+  const { prompts } = await scenario('dedupe', {
+    admitted: [item(65, ['a'])],
+    fixer: (n, r, p, retry) => retry ? SUB(n, 's1', { ce_work_result: 'CEBLOCK-ONCE' }) : SUB(n, 's0', { ce_work_result: 'CEBLOCK-ONCE', verified_tree: '' }),
+    verifier: () => ({ verdict: 'VERIFIED', sha: H('s1'), findings: [], report_text: 'ok' }),
+  });
+  const v = prompts.find((p) => p.label === 'verifier #65 r0').prompt;
+  const all = v.slice(v.indexOf('all rounds'));
+  assert.equal(all.split('CEBLOCK-ONCE').length - 1, 1, 'the accumulated list holds the block once');
+});

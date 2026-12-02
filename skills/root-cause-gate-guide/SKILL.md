@@ -48,7 +48,10 @@ its defect class, its sites and its failing test.
    `<scratch>/root-cause-gate/`. Each plan names the test tier, the test file
    and the failing test to write first.
 5. **Fence.** Code, not an agent, builds each issue's scope fence: every file
-   of its class's sites, the test file and the plan file. The fence holds only
+   of its class's sites, every doc the inventory names as describing the
+   behavior the fix changes (ADRs, guides, references; issue #232), the test
+   file and the plan file. A doc entry that is not a plain repo-relative path
+   is left out. The fence holds only
    paths and issue numbers, never agent-written prose. Issues in one class
    share one fence and one plan file, and are one fix: fix-queue gets the
    class's first issue, and `coveredBy` maps each other issue to it.
