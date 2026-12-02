@@ -144,6 +144,9 @@ Refinements to the profiles found during the runs are tracked separately:
   grammar and result fields, and the `work_engine_mode` and `cross_model_review_mode` keys.
   The profiles pin the version they were checked against (3.30.4). A change upstream means
   updating the profiles, and this record only if the decision itself changes.
+  (Amendment, 2026-12-02, issue #217: a cross-reference only; the decision is unchanged.)
+  [ADR 0008](0008-wrap-compound-engineering-at-its-published-call-points.md) states the rule
+  behind these calls: wrap CE only at its published call points, and pin each one.
 - **Accepted limit: the review inside the fix-queue Workflow is shallower than an interactive
   verifier's.** Agents a workflow dispatches have no Agent tool, so the verifier's
   `ce-code-review` there cannot dispatch its reviewer subagents. The workflow runs the

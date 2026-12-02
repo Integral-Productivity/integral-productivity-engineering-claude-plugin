@@ -91,7 +91,9 @@ repository, depends on no domain, and extends the plugin's existing hook set.
   that to artifacts made outside `Write` and `Edit`.
 - Not covered: a repository deeper than one level below a non-repository project directory, and
   compound-engineering's `docs_root` setting (no consuming repository sets it;
-  `IPE_CE_ARTIFACT_DIRS` covers one that does).
+  `IPE_CE_ARTIFACT_DIRS` covers one that does). `docs_root` is one of CE's published call
+  points under [ADR 0008](0008-wrap-compound-engineering-at-its-published-call-points.md);
+  if these hooks start to read it, it gets a pin row.
 - Under [ADR-0003](0003-split-engineering-practice-into-a-software-engineering-core-and-domain-plugins.md)
   these hooks are not yet assigned to a cluster. They serve sessions that use compound-engineering,
   like the agent-engineering cluster, but depend on it only by directory convention, not by
