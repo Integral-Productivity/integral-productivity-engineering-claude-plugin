@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.34.3](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.34.2...v0.34.3) (2026-12-02)
+
+
+### Bug Fixes
+
+* **fix-queue:** require the lead's full-depth review before any PR ([#238](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/238)) ([85095bb](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/85095bb70074eb9f0f1be83e974eaa6de6cc1cd0))
+
 ## [0.34.2](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.34.1...v0.34.2) (2026-12-02)
 
 
