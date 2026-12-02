@@ -38,8 +38,6 @@
 // Not caught (accepted limits). Catching the first group would mean listing
 // internal names; the second group is evasion-shaped, not accidental:
 //   - a bare one-word internal name, with no org prefix and no -claude-plugin suffix
-//   - GitHub Pages URLs, <org>.github.io/<name>
-//   - a clone path whose directory is not spelled GitHub (~/github/<name>, ~/src/<name>)
 //   - <word>#N shorthand where <word> is a one-word name (PR#N, issue#N pass)
 //   - a bare hyphenated internal name with no org prefix, suffix or #N
 //   - names written with Unicode hyphens, spaces or underscores instead of "-"
@@ -47,6 +45,9 @@
 //   - an escaped slash after the org: %2F or \/
 //   - a zero-width character around the slash, or a fullwidth slash
 //   - spelling variants of the org name itself
+// Also not caught: accidental shapes with no rule yet (a rule would need no names):
+//   - GitHub Pages URLs, <org>.github.io/<name>
+//   - a clone path whose directory is not spelled GitHub (~/github/<name>, ~/src/<name>)
 // Reviewers still own those shapes.
 //
 // Exit 0: no findings. Exit 1: findings, printed as file:line: rule: token.
