@@ -24,9 +24,11 @@
 //                     literal angle brackets, names nothing and passes.
 //   plugin-name       any <name>-claude-plugin token not in publicRepos
 //   cross-repo-issue  <hyphenated-name>#<digits> where the name is not in publicRepos
-//   local-path        a local clone path /GitHub/<name> (~/GitHub/<name>/...,
-//                     $HOME/GitHub/<name>, /Users/<you>/GitHub/<name>), with an
-//                     optional .git, where <name> is not in publicRepos. A
+//   local-path        a local clone path GitHub/<name> that starts at a home
+//                     directory: ~/, $HOME/, ${HOME}/, /Users/<you>/ or
+//                     /home/<you>/ (C:/Users/<you>/ too), with an optional .git,
+//                     where <name> is not in publicRepos. A GitHub segment with
+//                     no such anchor is not a clone path. A
 //                     ~/GitHub/<org>/<repo> layout is left to org-repo. It fails
 //                     closed, so a clone of a third-party repo is a finding too.
 //
@@ -48,6 +50,10 @@
 // Also not caught: accidental shapes with no rule yet (a rule would need no names):
 //   - GitHub Pages URLs, <org>.github.io/<name>
 //   - a clone path whose directory is not spelled GitHub (~/github/<name>, ~/src/<name>)
+//   - a backslash clone path, C:\Users\<you>\GitHub\<name>
+//   - a relative GitHub/<name> with no home-directory anchor
+//   - a GitHub/<name> clone under any other root (/root/, /opt/, %USERPROFILE%,
+//     or a WSL /mnt/c/Users/<you>/ path)
 // Reviewers still own those shapes.
 //
 // Exit 0: no findings. Exit 1: findings, printed as file:line: rule: token.
@@ -84,7 +90,10 @@ export function scanText(text, config) {
   const crossRepo = /([A-Za-z][A-Za-z0-9._]*(?:-[A-Za-z0-9._]+)+)#\d+/g;
   // Case-sensitive on purpose: the clone-directory convention is "GitHub", and
   // a lowercase match would read github.com/github/<repo> URLs as clone paths.
-  const localPath = /\/GitHub\/([A-Za-z0-9._-]+)/g;
+  // Anchored to the start of a home directory, so a GitHub segment elsewhere in
+  // a URL or path (Git/GitHub/GitLab, C:/Program Files/GitHub/Desktop) is not a
+  // clone path. The lookbehind keeps example.com/home/<x>/... and foo~/... out.
+  const localPath = /(?<![\w.~$-])(?:~|\$HOME|\$\{HOME\}|\/(?:Users|home)\/[^/\s]+)\/GitHub\/([A-Za-z0-9._-]+)/g;
   const org = config.org.toLowerCase();
 
   const findings = [];
@@ -172,7 +181,7 @@ function main(argv) {
   const findings = scanFiles(files, config, root);
   for (const f of findings) console.log(`${f.file}:${f.line}: ${f.rule}: ${f.token}`);
   if (findings.length) {
-    console.log(`\n${findings.length} reference(s) to non-public repos. Cite them generically ("a sibling internal plugin"), or, if the repo is public, add it to publicRepos in tools/internal-refs.config.json. A token that is not a repo is a false positive: rewrite the reference; never add it to publicRepos.`);
+    console.log(`\n${findings.length} reference(s) to non-public repos. Fix each one by rewriting the reference: cite an internal repo generically ("a sibling internal plugin"), and describe a third-party clone path or a token that is not a repo without the name. publicRepos in tools/internal-refs.config.json holds only public repos of the org; never add any other name to it.`);
     return 1;
   }
   console.log(`ok: ${files.length} file(s) checked, no references to non-public repos`);

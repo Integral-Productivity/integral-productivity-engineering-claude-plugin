@@ -130,6 +130,32 @@ test('rule local-path: github.com URLs and .github directories are not clone pat
   assert.deepEqual(rules(`a ${GH}/Actions setup`), []);
 });
 
+test('rule local-path: every clone-path anchor is a finding', () => {
+  assert.deepEqual(rules(`\${HOME}/${GH}/${FAKE}`), [`local-path:${FAKE}`]);
+  assert.deepEqual(rules(`/home/me/${GH}/${FAKE}`), [`local-path:${FAKE}`]);
+  assert.deepEqual(rules(`C:/Users/me/${GH}/${FAKE}`), [`local-path:${FAKE}`]);
+  assert.deepEqual(rules(`file:///Users/me/${GH}/${FAKE}`), [`local-path:${FAKE}`]);
+  assert.deepEqual(rules(`"~/${GH}/${FAKE}"`), [`local-path:${FAKE}`]);
+});
+
+test('rule local-path: a GitHub path segment with no clone-path anchor is not a finding', () => {
+  assert.deepEqual(rules(`version control (Git/${GH}/GitLab)`), []);
+  assert.deepEqual(rules(`https://github.com/${GH}/docs`), []);
+  assert.deepEqual(rules(`https://example.com/training/${GH}/intro`), []);
+  assert.deepEqual(rules(`C:/Program Files/${GH}/Desktop`), []);
+  assert.deepEqual(rules(`https://example.com/home/me/${GH}/${FAKE}`), []);
+  assert.deepEqual(rules(`foo~/${GH}/${FAKE}`), []);
+});
+
+test('rule local-path: a placeholder or a bare .git names nothing and passes', () => {
+  assert.deepEqual(rules(`~/${GH}/...`), []);
+  assert.deepEqual(rules(`~/${GH}/.git`), []);
+});
+
+test('rule local-path: only a trailing .git is trimmed, not one inside the name', () => {
+  assert.deepEqual(rules(`~/${GH}/x.github.io`), ['local-path:x.github.io']);
+});
+
 test('one reference that several rules see is reported once per rule, not per match', () => {
   const found = rules(`${FAKE_PLUGIN}${HASH}90001 and ${FAKE_PLUGIN}${HASH}90002 on one line`);
   assert.deepEqual(found.sort(), [
