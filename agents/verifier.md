@@ -25,6 +25,7 @@ The fixer was dispatched under the contract in this plugin's `writing-dispatch-p
    On a `PUBLIC` repo, first run the pre-egress secret scan in `reference/ce-config-pins.md`, with check 1's verified base. Anything it flags, any failed or empty scan, or a failed check 1 turns the cross-model pass off as above; a leak is also BLOCKING, reported to the lead at once.
    If the run's disclosure, receipt or run artifacts show a cross-model peer was dispatched on a non-`PUBLIC` repo, that is a BLOCKING finding and an incident you report to the lead at once, whatever the review's outcome.
 3. **Report what the skill returned, and whether it ran degraded.** In `mode:agent` the coverage object carries `depth` (`lite`, `focused` or `full`) and nothing about egress. Report that `depth`, then say whether the run was degraded and why: a reduced depth, a reviewer that failed, the cross-model pass not run or turned off. Do not require or write a coverage line the skill did not produce.
+   If you have no Agent tool (every subagent and Workflow agent in a cloud session, where the subagent spawn depth is 1), ce-code-review cannot dispatch its reviewer subagents and runs degraded. Run it anyway, and say in `coverage` that the reviewer subagents did not run. Your VERIFIED is still required, but it is not the last review: before any pull request, the lead runs `ce-code-review mode:agent` at full depth on the same SHA (issue #230, ADR 0002).
 
 ## Workspace
 

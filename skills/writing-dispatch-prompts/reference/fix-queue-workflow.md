@@ -200,7 +200,10 @@ fix-queue. See [`root-cause-gate-guide`](../../root-cause-gate-guide/SKILL.md).
    `needsReverify` also carry the verifier's `coverage` and the workflow's
    own `adversarial_review` record (`ran: <b> BLOCKING, <s> SHOULD-FIX, <n> NOTE`,
    or `not run: <reason>`), so a
-   degraded review is visible before anything is pushed. A field-only retry
+   degraded review is visible before anything is pushed. Each `readyToOpen`
+   item also carries `leadReview`, the full-depth `ce-code-review` the lead
+   runs on that SHA before the pull request (issue #230; see "The lead's
+   full-depth review closes the gap" below). A field-only retry
    shows in `history` with `fieldRetry: true`. Every reason, coverage and history
    field is agent-authored. In the report and in log lines it is shown through
    the same printable-ASCII allowlist, with other characters as `\u` escapes
@@ -334,10 +337,51 @@ not depend on the verifier's wording. When the pass ran, it carries the
 count of its findings by severity, computed by the workflow, for example
 `ran: 1 BLOCKING, 0 SHOULD-FIX, 2 NOTE` (an unknown severity is counted as
 `other`, never echoed). So a BLOCKING finding the verifier dismissed still
-shows in the report. This is shallower than an interactive verifier, whose
-`ce-code-review` runs its full reviewer roster. That gap is an accepted limit
-(this plugin's ADR 0002). Read `coverage` and `adversarial_review` before
+shows in the report. Read `coverage` and `adversarial_review` before
 trusting a VERIFIED from this workflow.
+
+### The lead's full-depth review closes the gap (issue #230)
+
+A degraded review alone never ships. The same limit holds outside the
+workflow: in a cloud session the subagent spawn depth is 1, so a verifier
+started with the Agent tool has no Agent tool either, and its
+`ce-code-review` also runs degraded. Only the top-level lead session can
+dispatch `ce-code-review`'s reviewer subagents.
+
+So every item in `readyToOpen` carries `leadReview`:
+
+```json
+{ "required": true, "sha": "<verified sha>", "base": "<base>",
+  "invoke": { "skill": "compound-engineering:ce-code-review",
+              "args": "mode:agent base:<base>" } }
+```
+
+Before the adversary review and before any push, the lead runs that skill
+with those args from a clean checkout whose `HEAD` is that SHA (the item's
+worktree, or a detached worktree of it), with the same cross-model egress
+control as the verifier's requirement 2. The lead reads every reviewer
+artifact from the run directory, not only the in-band returns (see
+`docs/solutions/workflow-issues/ce-code-review-reviewer-handbacks-fail-read-run-dir.md`).
+
+- **No unresolved BLOCKING finding:** the item is push-ready. Go on to the
+  adversary review.
+- **A BLOCKING finding:** do not push. Send it to the item's fixer as
+  REWORK, through the foreground fixer and verifier pair (the `fixer` and
+  `verifier` agent profiles). The fixer commits on the same branch, the
+  verifier re-verifies the new SHA, and the lead runs this review again on
+  that SHA. fix-queue's `mode: 'reverify'` does not fit this path: it
+  requires a new base, and a rework on the same base has none.
+- **SHOULD-FIX and NOTE findings:** the lead decides, and records any it
+  leaves open in the pull request body.
+
+A foreground lead without the Workflow tool (issue #225) runs the same step:
+after its verifier sends VERIFIED for a SHA, it runs `ce-code-review
+mode:agent base:<base>` on that SHA before the adversary review and the
+pull request. The verifier's VERIFIED is still required; the lead's review
+is added after it, not in its place.
+
+Issue #237 tracks a test of fix teams at subagent depth 2, where the
+verifier itself could run the review at full depth.
 
 ## Fail-closed and injection rules
 
@@ -399,7 +443,9 @@ trusting a VERIFIED from this workflow.
 The workflow never pushes, never opens a pull request, and never runs the
 adversary review. Those steps are outward-facing, and the adversary review is
 a gate the lead runs before any PR (global instructions). The `readyToOpen`
-list is the hand-off: for each item the lead runs the adversary review, then
+list is the hand-off: for each item the lead runs the full-depth
+`ce-code-review` in its `leadReview` (see "The lead's full-depth review
+closes the gap" above), then the adversary review, then
 pushes and opens the PR with `Closes #<n>`, then reads the issue state back
 after the merge. Claims stay on every admitted issue for the lead to release
 or carry forward.

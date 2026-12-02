@@ -621,7 +621,7 @@ test('51. end to end: a needsReverify item, rebased, is re-verified by mode reve
   assert.ok(vp.includes('<<<DATA scope fence') && vp.includes('FENCE-MARK'), 'the supplied scope fence is fenced');
   assert.ok(vp.includes('<<<DATA original submission') && vp.includes(`sub 62 ${H('s62')}`), 'the original submission, carried by needsReverify, is relayed fenced');
   assert.ok(vp.includes('<<<DATA adversarial review'), 'the pass output reaches the verifier');
-  assert.deepEqual(report.readyToOpen, [{ issue: 62, branch: 'claude/fix-62-x', sha: H('rebased'), base: 'd'.repeat(40), verified_tree: H('trebased'), worktree: '/repo/.claude/worktrees/fix-62', coverage: 'depth focused', adversarial_review: 'ran: 0 BLOCKING, 0 SHOULD-FIX, 0 NOTE', mergeOrder: undefined, reverifiedFrom: H('s62'), next: 'adversary review, then push and open the PR with Closes #62' }]);
+  assert.deepEqual(report.readyToOpen, [{ issue: 62, branch: 'claude/fix-62-x', sha: H('rebased'), base: 'd'.repeat(40), verified_tree: H('trebased'), worktree: '/repo/.claude/worktrees/fix-62', coverage: 'depth focused', adversarial_review: 'ran: 0 BLOCKING, 0 SHOULD-FIX, 0 NOTE', mergeOrder: undefined, reverifiedFrom: H('s62'), leadReview: LEAD_REVIEW(H('rebased'), 'd'.repeat(40)), next: 'lead: full-depth ce-code-review mode:agent on this sha, then adversary review, then push and open the PR with Closes #62' }]);
   for (const key of ['needsReverify', 'blocked', 'escalated', 'deferred', 'skipped']) assert.deepEqual(report[key], [], key);
   assert.strictEqual(report.readyToOpen[0].sha, reverify.sha, 'readyToOpen carries exactly the rebased SHA');
 });
@@ -791,4 +791,24 @@ test('65. issue #229: a block resubmitted unchanged on a field-only retry is rel
   const v = prompts.find((p) => p.label === 'verifier #65 r0').prompt;
   const all = v.slice(v.indexOf('all rounds'));
   assert.equal(all.split('CEBLOCK-ONCE').length - 1, 1, 'the accumulated list holds the block once');
+});
+
+// Issue #230: workflow and subagent verifiers have no Agent tool, so their
+// ce-code-review runs degraded. Every push-ready item tells the lead, the one
+// session that can dispatch reviewer subagents, to run the full-depth review
+// on the exact SHA before the adversary review and the pull request.
+const LEAD_REVIEW = (sha, base) => ({ required: true, sha, base, invoke: { skill: 'compound-engineering:ce-code-review', args: `mode:agent base:${base}` } });
+test('66. issue #230: each readyToOpen item requires the lead\'s full-depth ce-code-review on its SHA before the PR', async () => {
+  const { report } = await scenario('lead-review', { admitted: [item(110, ['a'])], fixer: (n) => SUB(n, 's110'), verifier: VERIFIED_FOR('s110') });
+  const r = report.readyToOpen[0];
+  assert.deepEqual(r.leadReview, LEAD_REVIEW(H('s110'), 'b'.repeat(40)));
+  assert.match(r.next, /^lead: full-depth ce-code-review mode:agent on this sha, then adversary review, then push/, 'the lead review comes first');
+  assert.match(report.note, /not push-ready until the lead has run ce-code-review mode:agent/, 'the note says a degraded VERIFIED alone does not ship');
+  const lane = await scenario('lead-review-lane', { admitted: [item(111, ['f']), item(112, ['f'])], fixer: (n) => SUB(n, `s${n}`), verifier: (n) => ({ verdict: 'VERIFIED', sha: H(`s${n}`), findings: [], report_text: 'ok' }) });
+  assert.deepEqual(lane.report.readyToOpen[0].leadReview, LEAD_REVIEW(H('s111'), 'b'.repeat(40)));
+  assert.equal(lane.report.needsReverify[0].leadReview, undefined, 'a needsReverify SHA will change, so it carries no lead review yet');
+});
+test('67. issue #230: a re-VERIFIED item requires the lead review on the rebased SHA and base', async () => {
+  const { report } = await scenario('lead-review-rv', { admitted: [], args: RV_ARGS(), fixer: NO_FIXER, verifier: () => ({ verdict: 'VERIFIED', sha: H('rebased'), findings: [], report_text: 'ok' }) });
+  assert.deepEqual(report.readyToOpen[0].leadReview, LEAD_REVIEW(H('rebased'), 'd'.repeat(40)));
 });

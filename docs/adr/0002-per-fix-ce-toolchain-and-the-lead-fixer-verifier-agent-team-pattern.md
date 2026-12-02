@@ -155,5 +155,21 @@ Refinements to the profiles found during the runs are tracked separately:
   `coverage` and the report's `adversarial_review` record this on every item
   ([#116](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/116);
   `reference/fix-queue-workflow.md` in the `writing-dispatch-prompts` skill).
+  (Amendment, 2026-12-02, issue
+  [#230](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/230):
+  this limit is no longer accepted.) The gap is wider than the workflow: cloud sessions set
+  the subagent spawn depth to 1, so a verifier started with the Agent tool has no Agent tool
+  either, and its review is degraded too. Only the top-level lead can run `ce-code-review` at
+  full depth. So the lead now runs `ce-code-review mode:agent base:<base>` on the exact
+  VERIFIED SHA before the adversary review and any pull request, and a BLOCKING finding
+  goes back to the fixer as REWORK. fix-queue's report carries this as `leadReview` on every
+  ready item. The verifier's degraded review and the workflow's adversarial pass stay. Two
+  alternatives were rejected: copying `ce-code-review`'s reviewer personas into workflow
+  agents, which would wrap CE outside its published call points
+  ([ADR 0008](0008-wrap-compound-engineering-at-its-published-call-points.md)), and gating
+  on the adversarial pass alone, which ships a degraded review.
+  [#237](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/237)
+  tracks a test of fix teams at subagent depth 2, where the verifier could review at full
+  depth itself.
 - Until #90 ships, the lead still has to remember the sequence. The profiles and #89 reduce
   what can go wrong inside it, but do not remove the need to start it correctly.
