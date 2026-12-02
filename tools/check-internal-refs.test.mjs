@@ -147,6 +147,23 @@ test('rule local-path: a GitHub path segment with no clone-path anchor is not a 
   assert.deepEqual(rules(`foo~/${GH}/${FAKE}`), []);
 });
 
+test('rule local-path: a digit or underscore right before the anchor is part of a word, not an anchor', () => {
+  assert.deepEqual(rules(`https://example.com/v2/home/me/${GH}/${FAKE}`), []);
+  assert.deepEqual(rules(`https://example.com/v_/home/me/${GH}/${FAKE}`), []);
+  assert.deepEqual(rules(`2~/${GH}/${FAKE}`), []);
+  assert.deepEqual(rules(`_~/${GH}/${FAKE}`), []);
+});
+
+test('rule local-path: an empty directory segment (a doubled slash) is not a path segment', () => {
+  assert.deepEqual(rules(`~//${GH}/${FAKE}`), []);
+});
+
+test('rule local-path: only a GitHub directory is a clone root, not GitLab', () => {
+  const GL = ['Git', 'Lab'].join('');
+  assert.deepEqual(rules(`~/${GL}/${FAKE}`), []);
+  assert.deepEqual(rules(`/Users/me/${GL}/${FAKE}`), []);
+});
+
 test('rule local-path: a placeholder or a bare .git names nothing and passes', () => {
   assert.deepEqual(rules(`~/${GH}/...`), []);
   assert.deepEqual(rules(`~/${GH}/.git`), []);
