@@ -103,6 +103,7 @@ const INVENTORY_SCHEMA = {
           issues: { type: 'array', items: { type: 'integer' } },
           sites: { type: 'array', items: { type: 'object', required: ['file', 'line'], properties: { file: { type: 'string' }, line: { type: 'integer' } } } },
           claims: { type: 'array', items: { type: 'string' } },
+          docs: { type: 'array', items: { type: 'string' } },
           matrix: { type: 'string' },
         },
       },
@@ -206,6 +207,7 @@ Merge the reviewers' classes into as few defect classes as the evidence supports
 - issues: the issue numbers in this class. Put every reproducing issue in exactly one class when the evidence allows.
 - sites: every file and line in the repo where this class of defect occurs, not only the ones the issue text names. Search the whole repo.
 - claims: every doc, comment, ADR or message that cites these issues or makes a claim the defect makes false.
+- docs: the repo-relative path of every doc file (ADR, guide, reference, README, CLAUDE.md, SKILL.md) that describes the behavior the fix will change, even where it is still true today, so the fix can update it. Paths only, no prose.
 - matrix: the repo-declared matrix the fix must hold across, or "" when the repo declares none.
 
 ${REPO_DECLARED}`
@@ -259,6 +261,10 @@ Return one entry per class: classId (the class name above), planFile, testTier, 
 const planned = await agent(planPrompt, { label: 'plan', phase: 'Plan', schema: PLAN_SCHEMA })
 const planOf = (slug) => ((planned && planned.plans) || []).find((p) => p.classId === slug) || {}
 
+// A doc path joins the fence only when it is a plain repo-relative path
+// (issue #232): no leading /, no .., no spaces or shell characters.
+const SAFE_DOC = /^[A-Za-z0-9_.-]+(\/[A-Za-z0-9_.-]+)*$/
+const safeDocs = (docs) => [...new Set((Array.isArray(docs) ? docs : []).filter((d) => typeof d === 'string' && SAFE_DOC.test(d) && !d.split('/').includes('..')))]
 // The fence holds only paths and issue numbers, never agent-written prose,
 // because fix-queue treats a lead-supplied fence as authoritative.
 // One class is one fix: fix-queue gets the class's first issue, and the
@@ -279,6 +285,7 @@ for (const item of reviewed) {
   scopeFence[item.number] = [
     `Defect class ${c.slug}, issues ${c.issues.map((n) => `#${n}`).join(' ')}`,
     `Files: ${files.join(', ') || '(no sites listed)'}`,
+    `Docs that describe the changed behavior: ${safeDocs(c.docs).join(', ') || '(none listed)'}`,
     `Test file: ${p.testFile}`,
     `Plan: ${c.planFile}`,
   ].join('. ')
