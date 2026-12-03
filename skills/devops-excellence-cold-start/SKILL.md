@@ -4,13 +4,13 @@ description: >
   Router for cold-starting a new Integral-Productivity repo against the
   org's standard. Use when: the user mentions building a new IP repo
   (phrases like "new MCP server", "new SDK", "new IP repo", "new claude
-  plugin", "new omnifocus plugin", "scaffold a new <work-type>",
+  plugin", "new omnifocus plugin", "scaffold a new repo of a given work type",
   "create a new repo for X"); OR the current working directory is an
   Integral-Productivity repo whose `.github/workflows/` does not call
   reusable workflows from `Integral-Productivity/devops-excellence` and
   whose root has no CLAUDE.md (the empty-IP-repo signal). Walks the
   tier/work-type decision tree, recommends the right `template-*` repo
-  and `type-<workType>` topic per ADR-025 and ADR-027, delegates the
+  and `type-{workType}` topic per ADR-025 and ADR-027, delegates the
   application scaffold to the matching sibling skill
   (bootstrap-mcp-server, bootstrap-private-sdk), and verifies the new
   repo classifies via `classifyRepo()` post-creation. Never duplicates
