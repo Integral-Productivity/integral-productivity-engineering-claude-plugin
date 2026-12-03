@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.35.1](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.35.0...v0.35.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **skills:** remove angle brackets from the devops-excellence-cold-start description ([#247](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/247)) ([7f688c9](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/7f688c9d9b0eb8db2932dcdedb42a3a98448fb2b))
+
 ## [0.35.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.34.4...v0.35.0) (2026-12-03)
 
 
