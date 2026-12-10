@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.37.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.36.0...v0.37.0) (2026-12-10)
+
+
+### Features
+
+* **standing-lfg:** run the product build gate before code changes ([#254](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/254)) ([877b69a](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/877b69a168031d2e508f2621c31e402271e13fe3))
+
 ## [0.36.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.35.1...v0.36.0) (2026-12-04)
 
 
