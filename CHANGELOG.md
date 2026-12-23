@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.38.1](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.38.0...v0.38.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **root-cause-gate:** force a sometimes-failing test to fail before calling it gone ([#261](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/261)) ([2dd9d84](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/2dd9d84d83c005502cad77a0d9192aa38140e5e9))
+
 ## [0.38.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.37.0...v0.38.0) (2026-12-14)
 
 
