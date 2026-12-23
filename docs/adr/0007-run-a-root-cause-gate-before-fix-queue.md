@@ -69,7 +69,10 @@ rule for leftover gaps lives, and how the gate relates to issue #134
 - Cost per issue: 1 reproduce agent, plus 3 or 7 lens reviewers when it
   reproduces. Per run: 1 inventory and 1 plan agent. The guide states this.
 - An issue that no longer reproduces is reported with re-baselined acceptance
-  criteria and is not fixed.
+  criteria and is not fixed. (Update, 2026-12-23: one passing run does not
+  count as gone for a test that fails only sometimes. The reproduce agent
+  forces the failure with a delay, and the plan agent gets that evidence;
+  issue #260.)
 - fix-queue does not yet read the plan files; a `plans` argument is a separate
   issue. Until then the lead passes the plan path to the fixer. (Update,
   2026-11-30: fix-queue now takes them as its `plans` argument, and the
