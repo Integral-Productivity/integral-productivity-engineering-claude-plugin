@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.38.2](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.38.1...v0.38.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **ci:** restore the collaborator condition in claude.yml ([#264](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/264)) ([518e9ea](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/518e9ea7d376d1562366462cbc838478bf3704e6))
+
 ## [0.38.1](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.38.0...v0.38.1) (2026-12-23)
 
 
