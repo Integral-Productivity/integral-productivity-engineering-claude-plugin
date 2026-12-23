@@ -37,7 +37,8 @@ its defect class, its sites and its failing test.
 
 1. **Reproduce.** One agent per issue reproduces it on current main. An issue
    that no longer reproduces goes to `notReproduced` with re-baselined
-   acceptance criteria. It gets no lens reviewers and no scope fence.
+   acceptance criteria. It gets no lens reviewers and no scope fence. A test
+   that fails only sometimes has its own rule, below.
 2. **Review.** Independent lens reviewers name root causes and a defect class
    with file:line evidence. Each reviewer gets only the issue numbers, the repo
    path and its own lens.
@@ -58,6 +59,23 @@ its defect class, its sites and its failing test.
 
 Test tiers and matrices come from the target repo (its `CLAUDE.md`, then
 `docs/agents/`), never from this plugin.
+
+## A test that fails only sometimes
+
+One passing run is not proof that the defect is gone. The reproduce agent does
+not re-run CI until the test fails. It works in this order:
+
+1. It compares the test with main. Main may have changed the test, or the code
+   it covers, since the failing run.
+2. It slows the requests, or the step the test waits on, a little until the
+   test fails every time. It does this from a copy under `scratch`, and it puts
+   the delay in its evidence.
+3. It reports the issue as gone only when it can name the change on main that
+   removed the cause. When no delay forces the failure, a recorded failing run
+   of the same code counts, and the evidence says so.
+
+The plan agent gets that evidence. The failing test it specifies uses the
+delay, so the old code fails every time and the fix passes.
 
 ## Lens selection rule
 

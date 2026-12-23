@@ -170,6 +170,30 @@ test('Given the inventory and plan prompts, then they tell agents to take test t
   assert.match(plan, /failing test/i);
 });
 
+// A sometimes-failing test passes on most runs, so one pass must not end the gate.
+test('Given an issue about a test that fails only sometimes, then the reproduce prompt compares it with main first, forces the failure with a delay, and does not take one pass as gone', async () => {
+  const world = { reproduce: () => ({ ...reproduces()(), evidence: 'fails every time with a 200 ms delay' }), lens: lensNames(() => 'c'), inventory: () => ({ classes: [{ id: 'c', description: 'c', issues: [1], sites: [], claims: [], matrix: '' }] }), plan: planFor() };
+  const { calls, lensCalls } = await gate(world, { issues: [1] });
+  const prompt = calls.find((c) => c.label === 'reproduce #1').prompt;
+  assert.match(prompt, /fails only sometimes/);
+  const compare = prompt.search(/compare the test/i); const slow = prompt.search(/slow the requests/i);
+  assert.ok(compare >= 0 && slow > compare, 'compares with main before it adds a delay');
+  assert.match(prompt, /fails every time/);
+  assert.match(prompt, /passing run is not proof/i);
+  assert.match(prompt, /do not re-run CI/i);
+  const plan = calls.find((c) => c.label === 'plan').prompt;
+  assert.match(plan, /fails only sometimes/); assert.match(plan, /with a 200 ms delay/, 'the plan agent gets the delay that forces the failure');
+  assert.ok(lensCalls(1).every((c) => !c.prompt.includes('200 ms')), 'lens reviewers stay independent of the reproduction');
+});
+
+test('Given the skill page, then it states how the gate reproduces a test that fails only sometimes', () => {
+  const text = readFileSync(SKILL, 'utf8').replace(/\s+/g, ' ');
+  assert.match(text, /fails only sometimes/);
+  assert.match(text, /compares? the test with main/i);
+  assert.match(text, /fails every time/);
+  assert.match(text, /passing run is not proof/i);
+});
+
 for (const [name, args, pattern] of [
   ['a missing repo', { repo: undefined, issues: [1] }, /args\.repo/],
   ['a repo path with ..', { repoPath: '/repo/../etc', issues: [1] }, /args\.repoPath/],

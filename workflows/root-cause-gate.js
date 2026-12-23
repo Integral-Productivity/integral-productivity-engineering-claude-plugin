@@ -134,8 +134,13 @@ const PLAN_SCHEMA = {
 phase('Reproduce')
 const reproducePrompt = (n) => `Reproduce GitHub issue #${n} of ${A.repo} on current main, in the checkout at ${A.repoPath}. Read the issue with gh. Do not edit any file in the repo; scratch work goes under ${A.scratch}.
 
+If the issue is about a test that fails only sometimes, one passing run is not proof that the defect is gone. Do not re-run CI and hope for a failure. Instead:
+1. Compare the test and the code it covers, as they were in the failing run, with current main. Main may already have changed them.
+2. If main did not remove the cause, slow the requests or the step the test waits on a little, from a copy under the scratch directory, until the test fails every time. Put the delay you used in the evidence.
+3. Return reproduces: false only when you can name the change on main that removed the cause. If no delay makes it fail, a recorded failing run of the same code as main counts as seeing the defect: return true, and say in the evidence that you could not force the failure.
+
 Return:
-- reproduces: true only when you saw the defect on current main (a failing command, a file:line that still says the wrong thing).
+- reproduces: true only when you saw the defect on current main (a failing command, a file:line that still says the wrong thing, or the sometimes-failing case above).
 - evidence: what you ran or read, and what it showed.
 - acceptance: the acceptance criteria as they stand today. If the issue no longer reproduces, re-baseline them: say what, if anything, is still left to do.
 - touches: whether the defect touches a contract (an interface other code or agents rely on), an ADR, a hook, or unattended use (runs with no person present).`
@@ -148,7 +153,7 @@ const live = []
 ISSUES.forEach((n, i) => {
   const r = reproduced[i]
   if (!r) failed.push({ number: n, stage: 'reproduce' })
-  else if (r.reproduces) live.push({ number: n, touches: r.touches || {} })
+  else if (r.reproduces) live.push({ number: n, touches: r.touches || {}, evidence: r.evidence })
   else notReproduced.push({ number: n, evidence: r.evidence, acceptance: r.acceptance })
 })
 
@@ -242,6 +247,7 @@ phase('Plan')
 const classText = classes.map((c) => `- class ${c.slug}: plan file ${c.planFile}
   description: ${c.description}
   issues: ${c.issues.map((n) => `#${n}`).join(' ')}
+  reproduction evidence: ${c.issues.map((n) => `#${n}: ${live.find((i) => i.number === n)?.evidence || '(none)'}`).join('; ')}
   sites: ${(c.sites || []).map((s) => `${s.file}:${s.line}`).join(', ') || '(none listed)'}
   claims: ${(c.claims || []).join('; ') || '(none)'}
   matrix: ${c.matrix || '(none declared)'}`).join('\n')
@@ -252,7 +258,7 @@ ${classText}
 Each plan file must:
 - name the defect class, its issues, and every site and claim above as the fix's scope;
 - name the test tier that proves the behaviour, from the tiers the repo declares, and the test file;
-- specify the failing test to write first (what it asserts, and why it fails on main today), with an execution note that the fixer writes it first and sees it fail;
+- specify the failing test to write first (what it asserts, and why it fails on main today), with an execution note that the fixer writes it first and sees it fail. For a test that fails only sometimes, use the delay in the reproduction evidence above, so that the test fails every time before the fix and passes after it;
 - say that gaps found during the fix are sorted by the residual rule in this plugin's skills/writing-dispatch-prompts/reference/residual-rule.md, and that a site of this class is the issue's own work, not a residual.
 
 ${REPO_DECLARED}
