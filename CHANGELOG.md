@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.40.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.39.0...v0.40.0) (2026-12-28)
+
+
+### Features
+
+* **standing-lfg:** send a feature's requirements to its Productboard page ([#269](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/269)) ([5ba1d1f](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/5ba1d1f54dc814dd774576a4f46ab4ae65720c32))
+
 ## [0.39.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.38.2...v0.39.0) (2026-12-28)
 
 
