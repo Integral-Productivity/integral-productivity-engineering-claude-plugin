@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.39.0](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.38.2...v0.39.0) (2026-12-28)
+
+
+### Features
+
+* **governance:** adopt devops-excellence standard ([#266](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/issues/266)) ([45defb6](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/commit/45defb6b0d3d2786810993c3aa0d84b10890d729))
+
 ## [0.38.2](https://github.com/Integral-Productivity/integral-productivity-engineering-claude-plugin/compare/v0.38.1...v0.38.2) (2026-12-23)
 
 
