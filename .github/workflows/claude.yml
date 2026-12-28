@@ -1,8 +1,5 @@
 # Standard @claude on-demand bot caller. See tier1/.github/workflows/claude.yml
 # for the rationale on the `if:` gate — it is required, do not remove it.
-# The author_association check keeps the job, and CLAUDE_CODE_OAUTH_TOKEN, from
-# starting for non-collaborators on this public repo. It backs up the action's
-# own write-permission check rather than replacing it (#219).
 
 name: Claude Code
 
@@ -29,6 +26,9 @@ on:
 
 jobs:
   claude:
+    # The author_association check keeps the job, and CLAUDE_CODE_OAUTH_TOKEN, from
+    # starting for anyone who is not an owner, member or collaborator. It backs up
+    # the action's own write-permission check rather than replacing it.
     if: |
       (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude') && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)) ||
       (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude') && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)) ||
